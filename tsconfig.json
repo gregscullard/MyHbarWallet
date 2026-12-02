@@ -1,5 +1,7 @@
 {
   "compilerOptions": {
+    "inlineSources": true,
+    "sourceMap": true,
     "jsx": "preserve",
     "baseUrl": ".",
     "target": "esnext",

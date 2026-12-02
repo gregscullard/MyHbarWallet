@@ -28,22 +28,26 @@ export class HederaServiceImpl implements HederaService {
         let client;
 
         if (typeof options.network === "string") {
-            if (options.network === "mainnet") {
-                // HACK: node 0.0.3 is offline
-                client = Client.forNetwork({
-                    "https://node01-00-grpc.swirlds.com:443": new AccountId(4),
-                });
-            } else {
-                // HACK: the NetworkName type is not exported
-                /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
-                client = Client.forName(options.network as any);
-            }
+            client = Client.forName(options.network as any);
+            // Removed this specific test case
+            // if (options.network === "mainnet") {
+            //     // HACK: node 0.0.3 is offline
+            //     client = Client.forMainnet();
+            //     // client = Client.forNetwork({
+            //     //     "https://node01-00-grpc.swirlds.com:443": new AccountId(4),
+            //     // });
+            // } else {
+            //     // HACK: the NetworkName type is not exported
+            //     /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
+            //     client = Client.forName(options.network as any);
+            // }
         } else {
             client = Client.forNetwork(options.network);
         }
 
         // NOTE: important, ensure that we pre-compute the health state of all nodes
-        await client.pingAll();
+        // Removed due to deprecation of getBalance
+        // await client.pingAll();
 
         const transactionSigner = await options.wallet.getTransactionSigner(
             options.keyIndex
