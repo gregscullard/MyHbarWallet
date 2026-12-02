@@ -1,6 +1,6 @@
 <template>
   <div
-    class="flex items-start p-3 mb-4 text-sm font-semibold rounded bg-first-snow dark:bg-midnight-express text-bright-navy-blue "
+    class="flex items-start p-3 mb-4 text-sm font-semibold rounded-sm bg-first-snow dark:bg-midnight-express text-bright-navy-blue "
   >
     <img
       src="../../assets/icon_hint.svg"

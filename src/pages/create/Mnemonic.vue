@@ -42,7 +42,7 @@
 
 <script lang="ts">
 import { defineComponent, ref, onMounted } from "vue";
-import type { Mnemonic } from "@hashgraph/sdk";
+import type { Mnemonic } from "@hiero-ledger/sdk";
 
 import { MnemonicSoftwareWallet } from "../../domain/wallet/software-mnemonic";
 import { useStore } from "../../store";
@@ -80,7 +80,7 @@ export default defineComponent({
         }
       }
 
-      import("@hashgraph/sdk").then(({ Mnemonic }) =>
+      import("@hiero-ledger/sdk").then(({ Mnemonic }) =>
         Mnemonic.generate().then((mnemonic) => {
           if (wallet.value == null) {
             mnemonicPhrase.value = mnemonic;
@@ -92,7 +92,7 @@ export default defineComponent({
 
     function handleSubmit() {
       wallet.value = new MnemonicSoftwareWallet(
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+         
         mnemonicPhrase.value! as Mnemonic,
         password.value
       );

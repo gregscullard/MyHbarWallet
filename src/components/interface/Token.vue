@@ -31,7 +31,7 @@
     <TokenAssociateButton
       :to="{ name: 'tokendetails' }"
       :associated="associated"
-      class=" place-self-end md:place-self-auto md:ml-auto md:flex-shrink-0"
+      class=" place-self-end md:place-self-auto md:ml-auto md:shrink-0"
     />
   </div>
 </template>

@@ -10,7 +10,7 @@
       :rows="2"
       :maxlength="maxLength"
       :class="[
-        'leading-5 p-4 text-sm font-medium border-cerebral-grey rounded w-full resize-none',
+        'leading-5 p-4 text-sm font-medium border-cerebral-grey rounded-sm w-full resize-none',
         'dark:text-white dark:bg-ruined-smores dark:focus:unburdened-pink dark:border-midnight-express',
         {
           'select-none': disabled || readOnly,
@@ -30,8 +30,8 @@
       :autofocus="autoFocus"
       :autocomplete="autoComplete ? '' : 'new-password'"
       :class="[
-        'pr-16 rounded w-full text-carbon px-5 py-3.5 border',
-        'dark:text-white dark:placeholder-basalt-grey bg-transparent',
+        'pr-16 rounded-sm w-full text-carbon px-5 py-3.5 border',
+        'dark:text-white dark:placeholder:text-basalt-grey bg-transparent',
         {
           'text-sm': !mediumFont,
           'text-md font-roboto font-medium leading-tight': mediumFont,
@@ -122,7 +122,7 @@ export default defineComponent({
       isEyeOpen.value = !isEyeOpen.value;
     }
 
-    let numberOfChars = ref<number>(0);
+    const numberOfChars = ref<number>(0);
 
     watch(
       () => props.modelValue,

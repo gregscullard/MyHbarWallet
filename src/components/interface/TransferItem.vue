@@ -1,12 +1,12 @@
 <template>
-  <div class="rounded shadow-md flex float-left bg-white dark:bg-ruined-smores p-4 rounded w-full mt-2 dark:hover:bg-black-out whitespace-nowrap overflow-ellipsis">
+  <div class="rounded-sm shadow-md flex float-left bg-white dark:bg-ruined-smores p-4 rounded-sm w-full mt-2 dark:hover:bg-black-out whitespace-nowrap text-ellipsis">
     <div class="w-1/5 mr-12">
       {{ state.to?.toString() }}
     </div>
     <div class="w-1/5 mr-12">
       {{ state.tokenName }}
     </div>
-    <div class="w-2/5 overflow-ellipsis">
+    <div class="w-2/5 text-ellipsis">
       {{ state.formattedAmount }}
     </div>
 
@@ -51,7 +51,7 @@
 
 <script lang="ts">
 import { defineComponent, reactive, PropType, onMounted } from "vue";
-import type { TokenInfo } from "@hashgraph/sdk";
+import type { TokenInfo } from "@hiero-ledger/sdk";
 import BigNumber from "bignumber.js";
 
 import { useStore } from "../../store";

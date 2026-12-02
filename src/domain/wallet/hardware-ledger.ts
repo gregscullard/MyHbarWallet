@@ -1,6 +1,6 @@
 import { Buffer } from "buffer";
 
-import type { PublicKey } from "@hashgraph/sdk";
+import type { PublicKey } from "@hiero-ledger/sdk";
 import Transport from "@ledgerhq/hw-transport";
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
@@ -148,7 +148,7 @@ export class LedgerHardwareWallet extends Wallet {
   }
 
   async getPublicKey(index: number): Promise<PublicKey | undefined> {
-    const { PublicKey } = await import("@hashgraph/sdk");
+    const { PublicKey } = await import("@hiero-ledger/sdk");
 
     if (this.publicKeys.get(index) != null) {
       return this.publicKeys.get(index);

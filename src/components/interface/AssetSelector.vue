@@ -6,7 +6,7 @@
     <!-- Current Asset -->
     <div
       ref="trigger"
-      class="border border-cerebral-grey  h-[50px] flex items-center pl-2 pr-5 cursor-pointer select-none rounded hover:bg-lynx-white dark:hover:bg-midnight-express dark:bg-ruined-smores dark:text-argent dark:border-midnight-express overflow-auto"
+      class="border border-cerebral-grey  h-[50px] flex items-center pl-2 pr-5 cursor-pointer select-none rounded-sm hover:bg-lynx-white dark:hover:bg-midnight-express dark:bg-ruined-smores dark:text-argent dark:border-midnight-express overflow-auto"
       :class="{
         'bg-lynx-white dark:bg-midnight-express': groupFocus,
       }"
@@ -51,7 +51,7 @@
     </div>
     <!-- Options -->
     <div
-      class="absolute z-20 border border-cerebral-grey dark:border-midnight-express dark:text-silver-polish dark:hover:bg-midnight-express left-0 right-0 rounded bg-white transition-all max-h-[300px] flex flex-col pt-[50px] duration-200"
+      class="absolute z-20 border border-cerebral-grey dark:border-midnight-express dark:text-silver-polish dark:hover:bg-midnight-express left-0 right-0 rounded-sm bg-white transition-all max-h-[300px] flex flex-col pt-[50px] duration-200"
       :class="{
         'opacity-100 top-[60px]': groupFocus,
         'opacity-0 pointer-events-none top-[40px]': !groupFocus,
@@ -63,7 +63,7 @@
           ref="searchInput"
           v-model="searchTerm"
           autofocus
-          class="w-full border-cerebral-grey h-[50px] px-5 placeholder-squant rounded-t focus:ring-0 dark:border-midnight-express focus:border-han-blue-700 dark:bg-midnight-express dark:focus:border-border-han-blue-700"
+          class="w-full border-cerebral-grey h-[50px] px-5 placeholder:text-squant rounded-t focus:ring-0 dark:border-midnight-express focus:border-han-blue-700 dark:bg-midnight-express dark:focus:border-border-han-blue-700"
           type="text"
           placeholder="Search assets …"
           @keydown="onKeyDown"
@@ -82,7 +82,7 @@
               class="h-[50px] flex items-center px-5 hover:bg-lynx-white dark:hover:bg-midnight-express dark:hover:border-han-blue-700 cursor-pointer last:rounded-b dark:border-midnight-express"
               :class="{
                 'bg-lynx-white dark:bg-midnight-express': focusIndex === index,
-                '!bg-first-snow dark:!bg-midnight-express':
+                'bg-first-snow! dark:bg-midnight-express!':
                   modelValue === assetName,
                 'bg-white dark:bg-ruined-smores':
                   modelValue !== assetName,
@@ -107,7 +107,7 @@
               </div>
               <img
                 v-if="assetName === modelValue"
-                class="flex-shrink-0 w-5 h-5 ml-5"
+                class="shrink-0 w-5 h-5 ml-5"
                 src="../../assets/icon_check.svg"
               >
               <div

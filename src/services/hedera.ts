@@ -1,5 +1,5 @@
 import { BigNumber } from "bignumber.js";
-import type { AccountId, FileId, PrivateKey, PublicKey, TokenId, TokenInfo } from "@hashgraph/sdk";
+import type { AccountId, FileId, PrivateKey, PublicKey, TokenId, TokenInfo } from "@hiero-ledger/sdk";
 
 import { Wallet } from "../domain/wallet/abstract";
 import { CryptoTransfer } from "../domain/CryptoTransfer";
@@ -89,7 +89,7 @@ export interface SimpleHederaClient {
 
     getTokenInfo(options: { token: string | TokenId }): Promise<TokenInfo>;
 
-    getTransfer(options: { hash: string }): Promise<CryptoTransfer>;
+    getTransfer(options: { id: string }): Promise<CryptoTransfer>;
 
     updateStaking(options: { accountId: AccountId; node: number | null, declineRewards: boolean}): Promise<void>;
 }

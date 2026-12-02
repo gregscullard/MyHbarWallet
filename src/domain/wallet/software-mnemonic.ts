@@ -1,4 +1,4 @@
-import type { Mnemonic, PrivateKey, PublicKey } from "@hashgraph/sdk";
+import type { Mnemonic, PrivateKey, PublicKey } from "@hiero-ledger/sdk";
 
 import { Wallet } from "./abstract";
 

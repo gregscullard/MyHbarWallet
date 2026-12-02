@@ -1,4 +1,4 @@
-/* eslint-disable import/order */
+/* eslint-disable import-x/order */
 import {
     createRouter,
     createWebHashHistory,
@@ -213,7 +213,7 @@ const routes = [
                     },
                     {
                         component: InterfaceTransactionDetails,
-                        path: "transaction",
+                        path: "transaction/:transactionId",
                         name: "transaction",
                         props: true
                     },
@@ -286,10 +286,10 @@ const routes = [
     },
     {
         path: "/:catchAll(.*)",
-        name: "404",
         component: MarketingLayout,
         children: [
             {
+                name: "404",
                 component: Error404,
                 path: "",
             },

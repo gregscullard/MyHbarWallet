@@ -1,0 +1,9 @@
+# Git clients with a graphical interface (GitHub Desktop, IDEs) do not start
+# the hook from a shell that has node on its PATH, load it from nvm
+if ! command -v node > /dev/null 2>&1; then
+  export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+  # shellcheck disable=SC1091
+  [ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && nvm use > /dev/null
+fi
+
+npx lint-staged

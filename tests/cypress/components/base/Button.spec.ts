@@ -1,4 +1,4 @@
-import { mount } from "@cypress/vue";
+import { mount } from "cypress/vue";
 
 import Button from "../../../../src/components/base/Button.vue";
 

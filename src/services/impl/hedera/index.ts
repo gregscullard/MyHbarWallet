@@ -1,4 +1,4 @@
-import type { AccountId, Client } from "@hashgraph/sdk";
+import type { AccountId, Client } from "@hiero-ledger/sdk";
 import axios from "axios";
 import BigNumber from "bignumber.js";
 
@@ -23,12 +23,14 @@ export class HederaServiceImpl implements HederaService {
         keyIndex: number;
         accountId: AccountId;
     }): Promise<SimpleHederaClient | null> {
-        const { Client, AccountId } = await import("@hashgraph/sdk");
+        const { Client, AccountId } = await import("@hiero-ledger/sdk");
 
         let client;
 
         if (typeof options.network === "string") {
-            client = Client.forName(options.network as any);
+            client = Client.forName(
+                options.network as Parameters<typeof Client.forName>[0]
+            );
             // Removed this specific test case
             // if (options.network === "mainnet") {
             //     // HACK: node 0.0.3 is offline
@@ -179,11 +181,11 @@ export class HederaServiceImpl implements HederaService {
 /** Does the operator key belong to the operator account */
 async function testClientOperatorMatch(client: Client) {
     const { TransferTransaction, Hbar, Status, StatusError } = await import(
-        "@hashgraph/sdk"
+        "@hiero-ledger/sdk"
     );
 
     const tx = new TransferTransaction()
-        /* eslint-disable-next-line @typescript-eslint/no-non-null-assertion */
+         
         .addHbarTransfer(client.operatorAccountId!, Hbar.fromTinybars(0))
         .setMaxTransactionFee(Hbar.fromTinybars(1));
 

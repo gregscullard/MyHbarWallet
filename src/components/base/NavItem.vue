@@ -2,9 +2,9 @@
   <component
     :is="navItemComponent"
     :class="[
-      'px-4 py-3 my-0.5 rounded flex items-center cursor-pointer outline-none focus-visible:ring-2 ring-bright-navy-blue hover:bg-lynx-white dark:hover:bg-black-out',
+      'px-4 py-3 my-0.5 rounded-sm flex items-center cursor-pointer outline-hidden focus-visible:ring-2 ring-bright-navy-blue hover:bg-lynx-white dark:hover:bg-black-out',
       {
-        '!bg-first-snow dark:!bg-midnight-express text-bright-navy-blue':
+        'bg-first-snow! dark:bg-midnight-express! text-bright-navy-blue':
           isActive,
       },
       { 'text-argent  ': !isActive },
@@ -35,7 +35,7 @@
 
 <script lang="ts">
 import { useMediaQuery } from "@vueuse/core";
-import { computed, defineComponent, PropType, ref } from "vue";
+import { computed, defineComponent, PropType, ref, Ref, toRef } from "vue";
 import { RouteLocationRaw, useLink } from "vue-router";
 
 export default defineComponent({
@@ -58,14 +58,19 @@ export default defineComponent({
     const navItemComponent =
             props.to != null ? "router-link" : props.href != null ? "a" : "div";
 
+    // useLink uses inject(), so it has to be called in setup and not from
+    // inside a computed, where it can run outside of a component
+    const link =
+      props.to != null
+        ? useLink({ to: toRef(props, "to") as Ref<RouteLocationRaw> })
+        : null;
+
     const isActive = computed(() => {
       if (!props.highlightActive) {
         return false;
       }
 
-      return props.to != null
-        ? useLink({ to: props.to }).isActive.value
-        : false;
+      return link != null ? link.isActive.value : false;
     });
 
     function mouseOver() {

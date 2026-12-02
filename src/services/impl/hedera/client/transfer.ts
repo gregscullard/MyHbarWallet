@@ -1,4 +1,4 @@
-import type { Client } from "@hashgraph/sdk";
+import type { Client } from "@hiero-ledger/sdk";
 import { BigNumber } from "bignumber.js";
 
 import { SimpleTransfer } from "../../../hedera";
@@ -13,7 +13,7 @@ export async function transfer(
     onBeforeConfirm?: () => void;
   }
 ): Promise<void> {
-  const { TransferTransaction, Hbar } = await import("@hashgraph/sdk");
+  const { TransferTransaction, Hbar } = await import("@hiero-ledger/sdk");
 
   const transaction = new TransferTransaction();
   const store = useStore();
@@ -36,7 +36,7 @@ export async function transfer(
       );
       transaction.addTokenTransfer(
         transfer.asset ?? "",
-        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+         
         client.operatorAccountId!,
         amount?.negated().toNumber()
       );

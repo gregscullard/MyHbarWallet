@@ -1,4 +1,4 @@
-import type { AccountId } from "@hashgraph/sdk";
+import type { AccountId } from "@hiero-ledger/sdk";
 import type { BigNumber } from "bignumber.js";
 
 export interface Transfer{

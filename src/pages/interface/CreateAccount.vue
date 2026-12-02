@@ -21,7 +21,7 @@
       v-model="state.publicKeyStr"
       :valid="state.validKey"
       class="mb-4"
-      @update:modelValue="handleKey"
+      @update:model-value="handleKey"
     />
 
     <!-- <label class="font-medium text-squant dark:text-argent">
@@ -89,11 +89,10 @@
 <script lang="ts">
 import { defineComponent, reactive } from "vue";
 import { BigNumber } from "bignumber.js";
-import { AccountId, Hbar, PublicKey } from "@hashgraph/sdk";
+import { AccountId, Hbar, PublicKey } from "@hiero-ledger/sdk";
 
 import Headline from "../../components/interface/Headline.vue";
 import Hint from "../../components/interface/Hint.vue";
-import HbarInput from "../../components/base/HbarInput.vue";
 import InputError from "../../components/base/InputError.vue";
 import KeyInput from "../../components/base/KeyInput.vue";
 import Button from "../../components/base/Button.vue";
@@ -106,7 +105,6 @@ export default defineComponent({
   components: {
     Headline,
     Hint,
-    HbarInput,
     InputError,
     KeyInput,
     Button,
@@ -127,7 +125,7 @@ export default defineComponent({
     });
 
     async function handleKey(key: string): Promise<void> {
-      const { PublicKey } = await import("@hashgraph/sdk");
+      const { PublicKey } = await import("@hiero-ledger/sdk");
       state.publicKeyStr = key;
 
       try {

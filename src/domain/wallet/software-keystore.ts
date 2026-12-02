@@ -1,4 +1,4 @@
-import type { PrivateKey, PublicKey } from "@hashgraph/sdk";
+import type { PrivateKey, PublicKey } from "@hiero-ledger/sdk";
 
 import { Wallet } from "./abstract";
 
@@ -29,7 +29,7 @@ export class KeystoreSoftwareWallet extends Wallet {
     }
 
     async getPrivateKey(): Promise<PrivateKey> {
-      const { PrivateKey } = await import("@hashgraph/sdk");
+      const { PrivateKey } = await import("@hiero-ledger/sdk");
 
       if (this._privateKey == null) {
         this._privateKey = await PrivateKey.fromKeystore(

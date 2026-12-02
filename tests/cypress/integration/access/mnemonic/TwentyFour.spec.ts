@@ -2,7 +2,7 @@ describe("Mnemonic Access", () => {
   const {
     MNEMONIC24_PHRASE,
     MNEMONIC24_ACCOUNT_ID,
-  } = Cypress.env();
+  } = Cypress.expose();
 
   beforeEach(() => cy.viewport("macbook-13"));
   

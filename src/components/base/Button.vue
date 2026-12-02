@@ -4,10 +4,11 @@
     v-bind="{ ...buttonProps, ...$attrs }"
     :disabled="disabled"
     :class="[
-      'inline-flex items-center justify-center font-semibold rounded-full outline-none focus-visible:ring-2 focus-visible:ring-offset-2 transition-colors focus:outline-none',
+      'inline-flex items-center justify-center font-semibold rounded-full outline-hidden focus-visible:ring-2 focus-visible:ring-offset-2 transition-colors focus:outline-hidden',
       {
         'cursor-default disabled:bg-basalt-grey': disabled || busy,
-        'hover:bg-opacity-90': !(disabled || busy),
+        'hover:bg-mountain-meadow/90': !(disabled || busy) && color == 'green',
+        'hover:bg-white/90 dark:hover:bg-midnight-express/90': !(disabled || busy) && color == 'white',
         'bg-mountain-meadow text-white focus-visible:ring-mountain-meadow':
           color == 'green',
         'bg-white dark:bg-midnight-express dark:text-white dark:border-none text-mountain-meadow border border-seafoam-blue focus-visible:ring-white':

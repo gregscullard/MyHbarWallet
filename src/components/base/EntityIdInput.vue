@@ -19,7 +19,7 @@ import {
 } from "vue";
 import { debouncedWatch } from "@vueuse/core";
 import Long from "long";
-import type { AccountId, TokenId, FileId } from "@hashgraph/sdk";
+import type { AccountId, TokenId, FileId } from "@hiero-ledger/sdk";
 
 import TextInput from "./TextInput.vue";
 
@@ -50,9 +50,9 @@ export default defineComponent({
     });
 
     // import hashgraph sdk on component mount
-    const hashgraph = ref<typeof import("@hashgraph/sdk") | null>(null);
+    const hashgraph = ref<typeof import("@hiero-ledger/sdk") | null>(null);
     onMounted(async () => {
-      hashgraph.value = await import("@hashgraph/sdk");
+      hashgraph.value = await import("@hiero-ledger/sdk");
     });
 
     function valid(entity: AccountId | TokenId | FileId ): void {

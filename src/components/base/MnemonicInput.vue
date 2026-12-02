@@ -15,7 +15,7 @@
             "
       :class="{
         'border-b': focused !== index,
-        'border-han-blue-700 bg-han-blue-700 bg-opacity-5 border-b-2 -mb-px':
+        'border-han-blue-700 bg-han-blue-700/5 border-b-2 -mb-px':
           !readOnly && focused === index,
         'border-cerebral-grey dark:border-midnight-express':
           (focused !== index) && isBlank(index), 
@@ -36,8 +36,8 @@
         :id="`mnemonic:${index}`"
         :ref="inputRefs[index - 1]"
         :class="{
-          'inline-flex text-black-out text-sm w-full h-full flex-1 border-none bg-transparent outline-none focus:ring-0 px-2': true,
-          'dark:text-white dark:placeholder-white': true,
+          'inline-flex text-black-out text-sm w-full h-full flex-1 border-none bg-transparent outline-hidden focus:ring-0 px-2': true,
+          'dark:text-white dark:placeholder:text-white': true,
           'cursor-default': readOnly,
         }"
         :name="`mnemonic:${index}`"

@@ -1,4 +1,4 @@
-import type { AccountId, Client, TokenId } from "@hashgraph/sdk";
+import type { AccountId, Client, TokenId } from "@hiero-ledger/sdk";
 
 export async function associateToken(
   client: Client,
@@ -8,7 +8,7 @@ export async function associateToken(
     }
 ): Promise<void> {
   const { TokenAssociateTransaction, Hbar } =
-        await import("@hashgraph/sdk");
+        await import("@hiero-ledger/sdk");
 
   const associateTransaction = new TokenAssociateTransaction()
     .setAccountId(options.account)

@@ -1,6 +1,6 @@
 <template>
   <div
-    class="relative flex items-center border rounded text-black-out focus-within:border-han-blue-700 focus-within:ring-1 focus-within:ring-han-blue-700 border-cerebral-grey dark:border-midnight-express dark:hover:midnight-express"
+    class="relative flex items-center border rounded-sm text-black-out focus-within:border-han-blue-700 focus-within:ring-1 focus-within:ring-han-blue-700 border-cerebral-grey dark:border-midnight-express dark:hover:midnight-express"
   >
     <div
       v-if="asset === 'HBAR'"
@@ -16,7 +16,7 @@
     <input
       v-bind="$attrs"
       :value="formattedValue ?? undefined"
-      class="py-3 w-full bg-transparent bg-white border-none focus:ring-0 placeholder-squant dark:text-silver-polish dark:bg-ruined-smores"
+      class="py-3 w-full bg-transparent bg-white border-none focus:ring-0 placeholder:text-squant dark:text-silver-polish dark:bg-ruined-smores"
       :class="{ 'pr-5 pl-8': asset === 'HBAR', 'px-5': asset !== 'HBAR' }"
       type="tel"
       @input="onAmountInput"
@@ -48,7 +48,7 @@ export default defineComponent({
     const assetDecimals = computed(() =>
       props.asset === 'HBAR'
         ? 8
-        : // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+        :  
           store.balance!.tokens!.get(props.asset)!.decimals,
     )
 

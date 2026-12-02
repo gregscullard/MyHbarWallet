@@ -77,7 +77,7 @@ export default defineComponent({
           keystore.value = await store.client?.getPrivateKey()?.toKeystore(state.password);
           
           if (keystore.value) {
-            const blob = new Blob([keystore.value.buffer]);
+            const blob = new Blob([new Uint8Array(keystore.value)]);
             const url = URL.createObjectURL(blob);
             keystoreLink.value = document.createElement("a");
             keystoreLink.value.href = url;

@@ -73,7 +73,7 @@ export default defineComponent({
         });
 
         async function handleSubmit() {
-            const { PrivateKey } = await import("@hashgraph/sdk");
+            const { PrivateKey } = await import("@hiero-ledger/sdk");
 
             isBadKey.value = false;
 

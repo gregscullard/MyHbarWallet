@@ -6,7 +6,7 @@ import type {
   TokenId,
   FileId,
   TokenInfo
-} from "@hashgraph/sdk";
+} from "@hiero-ledger/sdk";
 import { BigNumber } from "bignumber.js";
 
 import {
@@ -42,25 +42,18 @@ export class SimpleHederaClientImpl implements SimpleHederaClient {
   }
 
   getPublicKey(): PublicKey {
-    /* eslint-disable-next-line @typescript-eslint/no-non-null-assertion */
+     
     return this._client.operatorPublicKey!;
   }
 
   getAccountId(): AccountId {
-    /* eslint-disable-next-line @typescript-eslint/no-non-null-assertion */
+     
     return this._client.operatorAccountId!;
   }
 
   async getAccountBalance(): Promise<AccountBalance> {
-    // Workaround for extraneous signing in SDK,
-    // use an operator - less client for balance queries
-    const { Client } = await import("@hashgraph/sdk");
-    const client = Client.forNetwork(this._client.network);
-
-    // NOTE: important, ensure that we pre-compute the health state of all nodes
-    await client.pingAll();
-
-    return getAccountBalance(client);
+    // The balances come from the mirror node, no node is involved
+    return getAccountBalance(this._client);
   }
 
   transfer(options: {
@@ -109,7 +102,7 @@ export class SimpleHederaClientImpl implements SimpleHederaClient {
     return getTokenInfo(this._client, options);
   }
 
-  getTransfer(options: { hash: string }): Promise<CryptoTransfer> {
+  getTransfer(options: { id: string }): Promise<CryptoTransfer> {
     return getTransfer(options);
   }
 

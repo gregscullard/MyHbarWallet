@@ -2,7 +2,7 @@
   <Layout
     :title="$t('Account.HederaAccount')"
     :back="{ name: 'marketing' }"
-    class="max-w-[36.5rem]"
+    class="max-w-146"
   >
     <form>
       <div class="mb-5 text-black-out dark:text-white">
@@ -74,7 +74,7 @@
 
       <div
         data-cy-public-key
-        class="break-all border border-cerebral-grey text-sm font-roboto rounded px-5 py-3.5 bg-white text-carbon"
+        class="break-all border border-cerebral-grey text-sm font-roboto rounded-sm px-5 py-3.5 bg-white text-carbon"
       >
         {{ state.publicKey.toString().slice(24) }}
       </div>
@@ -100,7 +100,7 @@
       <div class="mb-5 ml-4 text-xs leading-relaxed text-squant">
         {{ $t("Account.IfTheAbove") }}
         <span
-          class="font-medium cursor-pointer text-mountain-meadow hover:text-opacity-60"
+          class="font-medium cursor-pointer text-mountain-meadow hover:text-mountain-meadow/60"
           @click="onShowMorePublicKeys"
         >{{ $t("Account.ClickHere") }}</span>
         {{ $t("Account.ViewPossibleKeys") }}
@@ -115,7 +115,7 @@
           <div
             v-for="publicKey in state.morePublicKeys"
             :key="publicKey.toString()"
-            class="break-all border border-cerebral-grey text-sm font-roboto rounded px-5 py-3.5 bg-white text-carbon"
+            class="break-all border border-cerebral-grey text-sm font-roboto rounded-sm px-5 py-3.5 bg-white text-carbon"
           >
             {{ publicKey.toString().slice(24) }}
           </div>
@@ -136,7 +136,7 @@
 </template>
 
 <script lang="ts">
-import type { AccountId, PublicKey } from "@hashgraph/sdk";
+import type { AccountId, PublicKey } from "@hiero-ledger/sdk";
 import { defineComponent, reactive, watch, onMounted, computed } from "vue";
 import { useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
@@ -251,7 +251,7 @@ export default defineComponent({
         async function onShowMorePublicKeys() {
             if (state.wallet != null) {
                 if (state.wallet.minIndex < 0) {
-                    let moreKeys = [];
+                    const moreKeys = [];
 
                     for (
                         let keyIdx = 0;

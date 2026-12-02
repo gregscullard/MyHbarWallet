@@ -18,7 +18,7 @@
             v-model="state.valueLeft"
             class="m-1"
             :placeholder="$t('common.amount')"
-            @update:modelValue="handleInputValueLeft"
+            @update:model-value="handleInputValueLeft"
           />
         </div>
 
@@ -28,7 +28,7 @@
             class="m-2"
             :options="units"
             :placeholder="units[0].name"
-            @update:modelValue="handleSelect"
+            @update:model-value="handleSelect"
           />
         </div>
       </div>
@@ -44,7 +44,7 @@
         <TextInput
           v-model="state.valueRight"
           class="m-1"
-          @update:modelValue="handleInputValueRight"
+          @update:model-value="handleInputValueRight"
         />
 
         <div class="select-block">
@@ -52,7 +52,7 @@
             v-model="state.selectedRight"
             class="m-2"
             :options="units"
-            @update:modelValue="handleSelect"
+            @update:model-value="handleSelect"
           />
         </div>
       </div>
@@ -65,39 +65,41 @@
         {{ $t("referenceGuideTitle") }}
       </div>
 
-      <div class="table w-full">
-        <tr class="flex mb-8">
-          <th class="w-1/3 flex overflow-wrap">
-            {{ $t("InterfaceConvertUnits.table.unit") }}
-          </th>
+      <table class="w-full">
+        <tbody>
+          <tr class="flex mb-8">
+            <th class="w-1/3 flex overflow-wrap">
+              {{ $t("InterfaceConvertUnits.table.unit") }}
+            </th>
 
-          <th class="w-1/3 flex overflow-wrap">
-            {{ $t("InterfaceConvertUnits.table.amount") }}
-          </th>
+            <th class="w-1/3 flex overflow-wrap">
+              {{ $t("InterfaceConvertUnits.table.amount") }}
+            </th>
           
-          <th class="w-1/3 flex overflow-wrap">
-            {{ $t("InterfaceConvertUnits.table.amount.in.hbar") }}
-          </th>
-        </tr>
+            <th class="w-1/3 flex overflow-wrap">
+              {{ $t("InterfaceConvertUnits.table.amount.in.hbar") }}
+            </th>
+          </tr>
 
-        <tr
-          v-for="unit in units"
-          :key="unit.name"
-          class="flex mb-8 border-b dark:border-b-silver-polish overflow-wrap"
-        >
-          <td class="w-1/3 flex overflow-wrap">
-            {{ unit.name }}
-          </td>
+          <tr
+            v-for="unit in units"
+            :key="unit.name"
+            class="flex mb-8 border-b dark:border-b-silver-polish overflow-wrap"
+          >
+            <td class="w-1/3 flex overflow-wrap">
+              {{ unit.name }}
+            </td>
 
-          <td class="w-1/3 flex overflow-wrap">
-            {{ unit.amount }} {{ unit.symbol }} 
-          </td>
+            <td class="w-1/3 flex overflow-wrap">
+              {{ unit.amount }} {{ unit.symbol }} 
+            </td>
           
-          <td class="w-1/3 flex overflow-wrap">
-            {{ unit.amountInHbar }} ℏ
-          </td>
-        </tr>
-      </div>
+            <td class="w-1/3 flex overflow-wrap">
+              {{ unit.amountInHbar }} ℏ
+            </td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </template>
@@ -220,8 +222,8 @@ export default defineComponent({
       await computeValueRight();
     }
 
-    async function getHbarUnit(value: string): Promise<import("@hashgraph/sdk").HbarUnit> {
-      const { HbarUnit } = await import("@hashgraph/sdk");
+    async function getHbarUnit(value: string): Promise<import("@hiero-ledger/sdk").HbarUnit> {
+      const { HbarUnit } = await import("@hiero-ledger/sdk");
       switch (value) {
         case "Tinybar":
           return HbarUnit.Tinybar;
@@ -243,10 +245,10 @@ export default defineComponent({
     }
 
     async function computeValueLeft(): Promise<void> {
-      const { Hbar } = await import("@hashgraph/sdk");
-      let unitRight = state.selectedRight;
-      let unitLeft = state.selectedLeft;
-      let hRight = new Hbar(
+      const { Hbar } = await import("@hiero-ledger/sdk");
+      const unitRight = state.selectedRight;
+      const unitLeft = state.selectedLeft;
+      const hRight = new Hbar(
         new BigNumber(state.valueRight),
         await getHbarUnit(unitRight)
       );
@@ -254,10 +256,10 @@ export default defineComponent({
     }
 
     async function computeValueRight(): Promise<void> {
-      const { Hbar } = await import("@hashgraph/sdk");
-      let unitRight = state.selectedRight;
-      let unitLeft = state.selectedLeft;
-      let hLeft = new Hbar(
+      const { Hbar } = await import("@hiero-ledger/sdk");
+      const unitRight = state.selectedRight;
+      const unitLeft = state.selectedLeft;
+      const hLeft = new Hbar(
         new BigNumber(state.valueLeft),
         await getHbarUnit(unitLeft)
       );

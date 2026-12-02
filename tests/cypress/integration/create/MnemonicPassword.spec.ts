@@ -1,5 +1,6 @@
-import { PrivateKey, Mnemonic } from "@hashgraph/sdk";
-import { generate } from "generate-password";
+import { PrivateKey, Mnemonic } from "@hiero-ledger/sdk";
+
+import { generatePassword } from "../../support/password";
 
 describe("Mnemonic Password Create", () => {
     const PUBLIC_KEY_LENGTH = 64;
@@ -8,7 +9,7 @@ describe("Mnemonic Password Create", () => {
         cy.viewport("macbook-13");
 
         // Generate password
-        cy.wrap(generate({ numbers: true })).as("password");
+        cy.wrap(generatePassword()).as("password");
     });
 
     it("can create wallet with mnemonic phrase (24 words) and optional password", function () {
@@ -46,10 +47,12 @@ describe("Mnemonic Password Create", () => {
 
             // Construct Private Key from generated words
             .then(async () => {
+                // PrivateKey.fromMnemonic needs the SDK's registry, which is not
+                // loaded in the test bundle, the mnemonic does the same itself
                 privateKey = await (
-                    await PrivateKey.fromMnemonic(
-                        await Mnemonic.fromWords(MNEMONIC24_PHRASE), this.password
-                    )
+                    await (
+                        await Mnemonic.fromWords(MNEMONIC24_PHRASE)
+                    ).toPrivateKey(this.password)
                 ).derive(0);
             })
 
@@ -101,7 +104,7 @@ describe("Mnemonic Password Create", () => {
                 .should("have.length", PUBLIC_KEY_LENGTH)
 
                 // and matches expected public key
-                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+                 
                 .should("equal", (privateKey! as PrivateKey).publicKey.toString().slice(24))
             });
     });

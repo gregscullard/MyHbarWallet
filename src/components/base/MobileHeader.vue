@@ -26,7 +26,7 @@
     <div
       class="absolute top-0 transition-all duration-300"
       :class="{
-        'opacity-100 transform -translate-x-0': state.menuOpen,
+        'opacity-100 transform translate-x-0': state.menuOpen,
         'opacity-0 transform -translate-x-10 invisible':
           !state.menuOpen,
       }"

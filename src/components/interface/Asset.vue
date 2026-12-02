@@ -1,6 +1,6 @@
 <template>
   <div
-    class="mb-1 border rounded shadow border-jupiter dark:bg-kuroi-black dark:border-kuroi-black"
+    class="mb-1 border rounded-sm shadow-sm border-jupiter dark:bg-kuroi-black dark:border-kuroi-black"
   >
     <div
       class="flex items-center"

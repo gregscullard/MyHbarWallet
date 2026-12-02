@@ -2,7 +2,7 @@
   <Switch
     v-model="state.addMemo"
     :label="$t('OptionalMemo.addMemo')"
-    @update:modelValue="onToggle"
+    @update:model-value="onToggle"
   />
   <div
     class="overflow-y-hidden mb-4"
@@ -17,11 +17,11 @@
         'opacity-100': state.addMemo,
         '-mt-32 opacity-0 invisible': !state.addMemo,
       }"
-      @update:modelValue="$emit('update:modelValue', state.memo)"
+      @update:model-value="$emit('update:modelValue', state.memo)"
     />
   </div>
   <div
-    class="italic w-full text-squant mt-4 mb-4 dark:bg-dreamless-sleep p-4 dark:text-silver-polish rounded shadow-md border border-transparent dark:border-midnight-express"
+    class="italic w-full text-squant mt-4 mb-4 dark:bg-dreamless-sleep p-4 dark:text-silver-polish rounded-sm shadow-md border border-transparent dark:border-midnight-express"
   >
     {{ $t("OptionalMemo.aboutMemo") }}
   </div>
@@ -44,7 +44,7 @@ export default defineComponent({
   },
   emits: ["update:modelValue"],
   setup() {
-    let state = reactive({
+    const state = reactive({
       addMemo: false,
       memo: "",
     });

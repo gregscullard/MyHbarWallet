@@ -10,7 +10,7 @@
     <div
       v-if="isOpen"
       :key="`prompt-open-${isOpen}`"
-      class="fixed z-40 flex items-center justify-center h-20 p-2 overflow-hidden italic border-l-4 rounded shadow bottom-10 right-10 w-80 bg-peach"
+      class="fixed z-40 flex items-center justify-center h-20 p-2 overflow-hidden italic border-l-4 rounded-sm shadow-sm bottom-10 right-10 w-80 bg-peach"
     >
       <div class="flex items-center justify-start">
         <Image

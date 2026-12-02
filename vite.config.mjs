@@ -1,15 +1,13 @@
-/* eslint-disable @typescript-eslint/explicit-module-boundary-types */
-/* eslint-env node */
-import path from "path";
+ 
+import path from "node:path";
 
-import html from "vite-plugin-html";
 import vue from "@vitejs/plugin-vue";
-import vueI18n from "@intlify/vite-plugin-vue-i18n";
+import vueI18n from "@intlify/unplugin-vue-i18n/vite";
 import { VitePWA } from "vite-plugin-pwa";
 import { getLastCommit } from "git-last-commit";
 import { defineConfig } from "vite";
 
-import packageJson from "./package.json";
+import packageJson from "./package.json" with { type: "json" };
 
 export default async function ({ mode }) {
     const isProduction = mode === "production";
@@ -26,7 +24,7 @@ export default async function ({ mode }) {
         })
     );
 
-    let contentSecurityPolicy = [
+    const contentSecurityPolicy = [
         "default-src 'self'",
         "connect-src 'self' " +
             [
@@ -34,8 +32,6 @@ export default async function ({ mode }) {
                 "grpc-web.previewnet.myhbarwallet.com",
                 "grpc-web.myhbarwallet.com",
                 "api.coingecko.com",
-                "v2.api.kabuto.sh",
-                "v2.api.testnet.kabuto.sh",
                 "mainnet-public.mirrornode.hedera.com",
                 "testnet.mirrornode.hedera.com",
                 "previewnet.mirrornode.hedera.com",
@@ -49,34 +45,41 @@ export default async function ({ mode }) {
                 "testnet-node06-00-grpc.hedera.com",
             ].join(" "),
         "font-src 'self' data:",
+        // Vite inlines small assets (such as the icon SVGs) as data: URIs
+        "img-src 'self' data:",
         isProduction ? "style-src 'self'" : "style-src 'self' 'unsafe-inline'",
     ];
 
     return defineConfig({
         base: isElectron ? "./" : "/",
         plugins: [
-            html({
-                inject: {
-                    injectData: {
-                        contentSecurityPolicy: contentSecurityPolicy.join("; "),
-                    },
-                },
-            }),
+            {
+                name: "inject-content-security-policy",
+                transformIndexHtml: (html) =>
+                    html.replaceAll(
+                        "<%= contentSecurityPolicy %>",
+                        contentSecurityPolicy.join("; ")
+                    ),
+            },
             vue(),
             vueI18n({
-                include: path.resolve(__dirname, "./locales/**"),
+                include: path.resolve(import.meta.dirname, "./locales/**"),
             }),
-            VitePWA()
+            VitePWA({
+                workbox: {
+                    // Vite 8 emits a single ~2.4 MB entry chunk
+                    maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+                },
+            })
         ],
         resolve: {
             alias: {
-                awilix: "awilix/lib/awilix.browser.js",
                 "vue-i18n": "vue-i18n/dist/vue-i18n.runtime.esm-bundler.js",
             },
         },
         optimizeDeps: {
             exclude: ["path", "electron-window-state"],
-            include: ["long/src/long.js"],
+            include: ["long"],
         },
         define: {
             __TEST__: !isProduction,
@@ -84,6 +87,9 @@ export default async function ({ mode }) {
             __APP_LAST_COMMIT_SHORT_HASH__: JSON.stringify(
                 lastCommit.shortHash
             ),
+        },
+        server: {
+            port: 3000,
         },
         build: {
             outDir: isElectron ? electronOutDir : webOutDir,

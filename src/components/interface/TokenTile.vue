@@ -1,7 +1,7 @@
 <template>
   <div
     :class="[
-      'shadow-md p-5 border border-jupiter rounded text-black-out dark:text-white dark:border-midnight-express',
+      'shadow-md p-5 border border-jupiter rounded-sm text-black-out dark:text-white dark:border-midnight-express',
       'lg:px-10 lg:py-7',
     ]"
   >

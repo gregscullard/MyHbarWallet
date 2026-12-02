@@ -7,7 +7,7 @@
       'flex items-center',
       'text-xxs font-semibold',
       'px-2 py-1.5',
-      'rounded',
+      'rounded-sm',
       {
         'text-white bg-bright-navy-blue': recommended,
         'text-caution-yellow border-caution-yellow border-1':

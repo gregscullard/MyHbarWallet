@@ -1,14 +1,14 @@
 <template>
   <div
-    class="px-5 py-12  md:py-32 bg-gradient-to-b from-first-snow dark:from-midnight-express to-white dark:to-black min-w-[400px]"
+    class="px-5 py-12  md:py-32 bg-linear-to-b from-first-snow dark:from-midnight-express to-white dark:to-black min-w-[400px]"
   >
     <div
       class="
                 grid
                 gap-[80px]
                 md:gap-[100px]
-                lg:grid-cols-[400px,400px]
-                xl:grid-cols-[500px,500px]
+                lg:grid-cols-[400px_400px]
+                xl:grid-cols-[500px_500px]
                 container
                 mx-auto
                 justify-center

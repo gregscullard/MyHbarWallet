@@ -86,7 +86,7 @@ import TextInput from "../base/TextInput.vue";
 
 import Modal from "./Modal.vue";
 
-// from vite.config.js
+// from vite.config.mjs
 declare const __APP_VERSION__: string;
 declare const __APP_LAST_COMMIT_SHORT_HASH__: string;
 

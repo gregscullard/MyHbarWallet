@@ -10,7 +10,7 @@
 </template>
 
 <script lang="ts">
-import type { AccountId } from "@hashgraph/sdk";
+import type { AccountId } from "@hiero-ledger/sdk";
 import Long from "long";
 import {
   defineComponent,
@@ -45,9 +45,9 @@ export default defineComponent({
     });
 
     // import hashgraph sdk on component mount
-    const hashgraph = ref<typeof import("@hashgraph/sdk") | null>(null);
+    const hashgraph = ref<typeof import("@hiero-ledger/sdk") | null>(null);
     onMounted(async () => {
-      hashgraph.value = await import("@hashgraph/sdk");
+      hashgraph.value = await import("@hiero-ledger/sdk");
     });
 
     function valid(accountId: AccountId): void {

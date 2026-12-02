@@ -5,7 +5,7 @@
   />
 
   <div class="flex-col text-center">
-    <UploadZone @fileSelect="fileSelect" />
+    <UploadZone @file-select="fileSelect" />
 
     <InputError v-if="state.errorMessage.length > 0">
       {{ state.errorMessage }}
@@ -31,22 +31,24 @@
       :title="modalFeeTitle" 
       @close="closeFeeModal"
     >
-      <div class="table-fixed text-left p-4">
-        <tr>
-          <td class="w-40">
-            {{ $t('InterfaceTransactionDetails.operator') }}
-          </td>
-          <td>{{ accountId }}</td>
-        </tr>
-        <tr>
-          <td>{{ $t('InterfaceUploadFile.modal.totalChunks') }}</td>
-          <td>{{ state.uploadProgress.totalChunks }}</td>
-        </tr>
-        <tr>
-          <td><strong>{{ $t('InterfaceUploadFile.modal.estimate') }}</strong></td>
-          <td><strong>{{ state.estimateFee }}</strong></td>
-        </tr>
-      </div>
+      <table class="table-fixed text-left p-4">
+        <tbody>
+          <tr>
+            <td class="w-40">
+              {{ $t('InterfaceTransactionDetails.operator') }}
+            </td>
+            <td>{{ accountId }}</td>
+          </tr>
+          <tr>
+            <td>{{ $t('InterfaceUploadFile.modal.totalChunks') }}</td>
+            <td>{{ state.uploadProgress.totalChunks }}</td>
+          </tr>
+          <tr>
+            <td><strong>{{ $t('InterfaceUploadFile.modal.estimate') }}</strong></td>
+            <td><strong>{{ state.estimateFee }}</strong></td>
+          </tr>
+        </tbody>
+      </table>
 
       <div>
         <Button
@@ -90,7 +92,7 @@
 </template>
 
 <script lang = "ts">
-import type { FileId } from "@hashgraph/sdk";
+import type { FileId } from "@hiero-ledger/sdk";
 import { defineComponent, reactive, computed } from "vue";
 import { useI18n } from "vue-i18n";
 
@@ -144,7 +146,7 @@ export default defineComponent({
 
     async function openFeeModal(): Promise<void> {
       if (state.fileData == null) return;
-      let payload = state.uploadHash ? new Uint8Array(48) : state.fileData;
+      const payload = state.uploadHash ? new Uint8Array(48) : state.fileData;
       state.uploadProgress.totalChunks = estimateChunks(payload);
       state.estimateFee = `${await estimateFee(payload)} hbar`;
       state.showFeeModal = true;      
@@ -192,7 +194,7 @@ export default defineComponent({
 
     async function uploadFile(file: Uint8Array): Promise<void> {
       if (state.uploadHash) {
-        file = new Uint8Array(await window.crypto.subtle.digest("SHA-384", file));
+        file = new Uint8Array(await window.crypto.subtle.digest("SHA-384", new Uint8Array(file)));
       }
 
       let fileId = null as FileId | null | undefined;

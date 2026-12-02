@@ -6,7 +6,7 @@
     "baseUrl": ".",
     "target": "esnext",
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "esModuleInterop": true,
     "incremental": false,
     "skipLibCheck": true,
@@ -24,7 +24,7 @@
     ],
     "types": [
       "vite/client",
-      "@intlify/vite-plugin-vue-i18n/client"
+      "vite-plugin-pwa/vue"
     ]
   },
   "include": [

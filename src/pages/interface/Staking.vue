@@ -3,7 +3,7 @@
     class="relative md:flex items-center pb-5 border-b border-cerebral-grey"
   >
     <div
-      class="pb-[10px] md:pb-0 pr-5 text-3xl flex-grow font-medium dark:text-white dark:border-midnight-express"
+      class="pb-[10px] md:pb-0 pr-5 text-3xl grow font-medium dark:text-white dark:border-midnight-express"
     >
       {{ $t("Staking.title") }}
     </div>
@@ -57,7 +57,7 @@
   </div>
   <div
     v-if="md"
-    class="grid grid-cols-[60px,3fr,4fr,100px] gap-x-5 text-sm text-squant font-medium border-b dark:border-midnight-express pb-[10px] pt-5 border-cerebral-grey"
+    class="grid grid-cols-[60px_3fr_4fr_100px] gap-x-5 text-sm text-squant font-medium border-b dark:border-midnight-express pb-[10px] pt-5 border-cerebral-grey"
   >
     <div class="justify-self-center">
       {{ $t("Staking.node") }}

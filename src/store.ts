@@ -1,4 +1,4 @@
-import type { PrivateKey, AccountId, PublicKey } from "@hashgraph/sdk";
+import type { PrivateKey, AccountId, PublicKey } from "@hiero-ledger/sdk";
 import { BigNumber } from "bignumber.js";
 import { defineStore } from "pinia";
 
@@ -7,7 +7,7 @@ import {
     AccountBalance,
     MirrorAccountInfo,
     NetworkNodeStakingInfo,
-    SimpleHederaClient, TokenBalance,
+    SimpleHederaClient,
 } from "./services/hedera";
 import { useContainer } from "./hooks/container";
 import i18n from "./i18n";
@@ -47,9 +47,7 @@ interface TransportStatusError extends Error {
     statusText: string;
 }
 
-export const useStore = defineStore({
-    id: "main",
-
+export const useStore = defineStore("main", {
     state(): State {
         return {
             wallet: null,
@@ -88,10 +86,6 @@ export const useStore = defineStore({
             return this.extraTxInfo;
         },
 
-        getNetworkStatus(): boolean {
-            return this.networkStatus;
-        },
-
         getNodeStakingInfo(): NetworkNodeStakingInfo[] | null {
             return this.nodeStakingInfo;
         },
@@ -105,7 +99,7 @@ export const useStore = defineStore({
         async login(privateKey: string, accountIdStr: string): Promise<void> {
             if (__TEST__) {
                 const { PrivateKey, AccountId } = await import(
-                    "@hashgraph/sdk"
+                    "@hiero-ledger/sdk"
                 );
                 const key = PrivateKey.fromString(privateKey);
                 const accountId = AccountId.fromString(accountIdStr);
@@ -119,6 +113,9 @@ export const useStore = defineStore({
                     network: "testnet",
                 });
 
+                // The mirror node queries use the store's network, which has to
+                // match the network of the client
+                this.setNetwork("testnet");
                 this.setWallet(wallet);
                 this.setClient(client);
             }
@@ -128,7 +125,7 @@ export const useStore = defineStore({
             // Removed deprecated check method, returning true by default
             return true;
             // const { AccountBalanceQuery, AccountId } = await import(
-            //     "@hashgraph/sdk"
+            //     "@hiero-ledger/sdk"
             // );
             // const accountId = AccountId.fromString("0.0.2");
             //
@@ -172,42 +169,8 @@ export const useStore = defineStore({
 
         async requestAccountBalance() {
             if (this.client == null) return;
-            if (this.network == null) return;
 
-            // Replaced deprecated this.client.getAccountBalance() with mirror node query using this.network
-            // this.balance = await this.client.getAccountBalance();
-            let networkUrl = this.network.toString();
-            if (networkUrl == "mainnet") {
-                networkUrl = "mainnet-public";
-            }
-            const resp = await fetch(
-                `https://${networkUrl}.mirrornode.hedera.com/api/v1/balances?account.id=${this.client.getAccountId().toString()}`
-            );
-            this.balance = {
-                hbars: new BigNumber(0), //BigNumber
-                tokens: new Map()
-            }
-            if (resp.ok) {
-                const data = await resp.json();
-                this.balance.hbars = new BigNumber(data.balances[0].balance);
-                if (data.balances) {
-                    const tokens = data.balances[0].tokens;
-                    for (const token of tokens) {
-                        const resp = await fetch(
-                            `https://${networkUrl}.mirrornode.hedera.com/api/v1/tokens/${token.token_id}`
-                        );
-                        if (resp.ok) {
-                            const tokenDetails = await resp.json();
-                            const newToken: TokenBalance = {
-                                balance: new BigNumber(token.balance),
-                                decimals: tokenDetails.decimals
-                            }
-                            this.balance.tokens.set(token.token_id, newToken);
-                        }
-                    }
-                }
-            }
-            return this.balance;
+            this.balance = await this.client.getAccountBalance();
         },
 
         setExtraInfo(info: Record<string, string | number>): void {
@@ -298,8 +261,8 @@ export const useStore = defineStore({
             );
         },
 
-        async errorMessage(error: Error): Promise<string> {
-            const { Status, StatusError } = await import("@hashgraph/sdk");
+        async errorMessage(error: unknown): Promise<string> {
+            const { Status, StatusError } = await import("@hiero-ledger/sdk");
             const { StatusCodes, TransportStatusError } = await import(
                 "@ledgerhq/hw-transport"
             );
@@ -421,7 +384,7 @@ export const useStore = defineStore({
                 }
             }
 
-            return error.message;
+            return error instanceof Error ? error.message : String(error);
         },
     },
 });

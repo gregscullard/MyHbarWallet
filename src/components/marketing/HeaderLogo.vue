@@ -1,5 +1,5 @@
 <template>
-  <div class="flex items-center flex-shrink-0">
+  <div class="flex items-center shrink-0">
     <Image
       :dark="dark"
       :light="light"

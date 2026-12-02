@@ -1,6 +1,6 @@
 <template>
   <div
-    class="text-center py-1 px-4 rounded cursor-pointer bg-transparent transition duration-300 ease-in-out mr-1 mb-2 text-andrea-blue"
+    class="text-center py-1 px-4 rounded-sm cursor-pointer bg-transparent transition duration-300 ease-in-out mr-1 mb-2 text-andrea-blue"
     :class="{
       'bg-andrea-blue text-white': buttonActive
     }"

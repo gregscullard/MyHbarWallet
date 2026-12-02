@@ -1,6 +1,224 @@
-@import "./fonts/google-fonts-1621193246663.css";
+@import './fonts/google-fonts-1621193246663.css' layer(base);
 
 /* https://tailwindcss.com/docs */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@plugin '@tailwindcss/forms';
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-abbadon-black: #231f20;
+  --color-almost-aqua: #9cdcc5;
+  --color-andrea-blue: #4072d4;
+  --color-argent: #888;
+  --color-astro-bound: #8a9eb5;
+  --color-basalt-grey: #999;
+  --color-black-out: #222;
+  --color-black: #000;
+  --color-blue-jay: #4d80da;
+  --color-bright-navy-blue: #4679d6;
+  --color-brilliant-white: #e7eefb;
+  --color-candyGrapeFizz: #7056ee;
+  --color-carbon: #333;
+  --color-cerebral-grey: #ccc;
+  --color-cold-grey: #a0a0a0;
+  --color-cold-shoulder: #d5e1ef;
+  --color-cottonBall: #e7f0fd;
+  --color-dark-shamrock: #42ce9c;
+  --color-deadBlueEyes: #2157cc;
+  --color-dewpoint: #b2d0d5;
+  --color-dhusar-grey: #aaa;
+  --color-downriver-700: #062150;
+  --color-downriver-800: #042659;
+  --color-dreamless-sleep: #111;
+  --color-ehite-edgar: #ededed;
+  --color-ephemeral-blue: #ccd5e1;
+  --color-first-snow: #e8f1fc;
+  --color-french-blue: #0071bc;
+  --color-gainsboro: #dbdbdb;
+  --color-gravel-fint: #bababa;
+  --color-grey-area: #ddd;
+  --color-han-blue-600: #4668c1;
+  --color-han-blue-700: #3f71d4;
+  --color-harlocks-cape: #b50202;
+  --color-hei-se-black: #192333;
+  --color-husky: #e2edfb;
+  --color-jupiter: #e0e0e0;
+  --color-koji-orange: #f8b14b;
+  --color-kuroi-black: #111621;
+  --color-light-turquoise: #84ebc6;
+  --color-lynx-white: #f6f6f6;
+  --color-magnus-blue: #0a3680;
+  --color-midnight-express: #1f273b;
+  --color-mountain-meadow: #39ba8b;
+  --color-pale-grey: #fbfcfd;
+  --color-palm-green: #1b3c30;
+  --color-perano: #a1baf0;
+  --color-queer-blue: #93b1e9;
+  --color-robo-master: #adadad;
+  --color-ruined-smores: #0c0e13;
+  --color-seafoam-blue: #7cd2b2;
+  --color-silver-polish: #c7c7c7;
+  --color-snow-ballet: #dff2eb;
+  --color-soft-blue: #5b84e7;
+  --color-squant: #666;
+  --color-super-silver: #eee;
+  --color-tangerine: #ff9500;
+  --color-unburdened-pink: #fce8e8;
+  --color-under-the-sea: #1b1464;
+  --color-united-nations-blue: #709dea;
+  --color-white: #fff;
+  --color-Megaman-Helmet: #165cff;
+  --color-peach: #fff7e7;
+  --color-purple-cabbage: #3d34a5;
+  --color-starfleet-blue: #0096ff;
+  --color-creamed-raspberry: #bd6883;
+  --color-devils-advocate: #ff3344;
+  --color-sugar-grape: #9437ff;
+  --color-clear-blue: #247afd;
+  --color-athena-blue: #66ddff;
+  --color-reddish-purple: #910951;
+  --color-siniy-blue: #4c4dff;
+  --color-little-red-corvette: #e50102;
+  --color-caution-yellow: #f4be00;
+  --color-egg-sour: #fff2dd;
+
+  --border-color-*: initial;
+  --border-color-transparent: transparent;
+  --border-color-current: currentColor;
+  --border-color-abbadon-black: #231f20;
+  --border-color-almost-aqua: #9cdcc5;
+  --border-color-andrea-blue: #4072d4;
+  --border-color-argent: #888;
+  --border-color-astro-bound: #8a9eb5;
+  --border-color-basalt-grey: #999;
+  --border-color-black-out: #222;
+  --border-color-black: #000;
+  --border-color-blue-jay: #4d80da;
+  --border-color-bright-navy-blue: #4679d6;
+  --border-color-brilliant-white: #e7eefb;
+  --border-color-candyGrapeFizz: #7056ee;
+  --border-color-carbon: #333;
+  --border-color-cerebral-grey: #ccc;
+  --border-color-cold-grey: #a0a0a0;
+  --border-color-cold-shoulder: #d5e1ef;
+  --border-color-cottonBall: #e7f0fd;
+  --border-color-dark-shamrock: #42ce9c;
+  --border-color-deadBlueEyes: #2157cc;
+  --border-color-dewpoint: #b2d0d5;
+  --border-color-dhusar-grey: #aaa;
+  --border-color-downriver-700: #062150;
+  --border-color-downriver-800: #042659;
+  --border-color-dreamless-sleep: #111;
+  --border-color-ehite-edgar: #ededed;
+  --border-color-ephemeral-blue: #ccd5e1;
+  --border-color-first-snow: #e8f1fc;
+  --border-color-french-blue: #0071bc;
+  --border-color-gainsboro: #dbdbdb;
+  --border-color-gravel-fint: #bababa;
+  --border-color-grey-area: #ddd;
+  --border-color-han-blue-600: #4668c1;
+  --border-color-han-blue-700: #3f71d4;
+  --border-color-harlocks-cape: #b50202;
+  --border-color-hei-se-black: #192333;
+  --border-color-husky: #e2edfb;
+  --border-color-jupiter: #e0e0e0;
+  --border-color-koji-orange: #f8b14b;
+  --border-color-kuroi-black: #111621;
+  --border-color-light-turquoise: #84ebc6;
+  --border-color-lynx-white: #f6f6f6;
+  --border-color-magnus-blue: #0a3680;
+  --border-color-midnight-express: #1f273b;
+  --border-color-mountain-meadow: #39ba8b;
+  --border-color-pale-grey: #fbfcfd;
+  --border-color-palm-green: #1b3c30;
+  --border-color-perano: #a1baf0;
+  --border-color-queer-blue: #93b1e9;
+  --border-color-robo-master: #adadad;
+  --border-color-ruined-smores: #0c0e13;
+  --border-color-seafoam-blue: #7cd2b2;
+  --border-color-silver-polish: #c7c7c7;
+  --border-color-snow-ballet: #dff2eb;
+  --border-color-soft-blue: #5b84e7;
+  --border-color-squant: #666;
+  --border-color-super-silver: #eee;
+  --border-color-tangerine: #ff9500;
+  --border-color-unburdened-pink: #fce8e8;
+  --border-color-under-the-sea: #1b1464;
+  --border-color-united-nations-blue: #709dea;
+  --border-color-white: #fff;
+  --border-color-Megaman-Helmet: #165cff;
+  --border-color-peach: #fff7e7;
+  --border-color-purple-cabbage: #3d34a5;
+  --border-color-starfleet-blue: #0096ff;
+  --border-color-creamed-raspberry: #bd6883;
+  --border-color-devils-advocate: #ff3344;
+  --border-color-sugar-grape: #9437ff;
+  --border-color-clear-blue: #247afd;
+  --border-color-athena-blue: #66ddff;
+  --border-color-reddish-purple: #910951;
+  --border-color-siniy-blue: #4c4dff;
+  --border-color-little-red-corvette: #e50102;
+  --border-color-caution-yellow: #f4be00;
+  --border-color-egg-sour: #fff2dd;
+
+  --font-*: initial;
+  --font-montserrat: Montserrat, sans-serif;
+  --font-roboto: Roboto, sans-serif;
+
+  --text-xxs: 0.65rem;
+
+  --border-width-1: 1px;
+
+  --animate-spin-slow: spin 10s linear infinite;
+  --animate-fade-in: fadeIn 4s;
+  --animate-fade-out: fadeOut 4s;
+
+  --height-324: 324px;
+  --height-600: 600px;
+
+  --width-1\/10: 10%;
+
+  --ring-width-3: 3px;
+
+  --ring-offset-width-3: 3px;
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 100;
+    }
+  }
+  @keyframes fadeOut {
+    0% {
+      opacity: 100;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}

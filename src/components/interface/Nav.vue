@@ -32,6 +32,7 @@
       v-if="network != 'previewnet'"
       :icon="iconNavGreyHistory"
       :active-icon="iconNavPurpleHistory"
+      data-cy-history
       :text="$t('RouterLink.history')"
       :to="{ name: 'history' }"
     />

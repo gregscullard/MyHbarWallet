@@ -1,5 +1,5 @@
 <template>
-  <div class="p-4 rounded space-y-2 bg-peach">
+  <div class="p-4 rounded-sm space-y-2 bg-peach">
     <li>{{ $t("Ledger.Instruction1") }}</li>
 
     <li class="py-2">

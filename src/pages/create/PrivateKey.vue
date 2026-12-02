@@ -39,7 +39,7 @@
 
 <script lang="ts">
 import { defineComponent, ref, onMounted } from "vue";
-import type { PrivateKey } from "@hashgraph/sdk";
+import type { PrivateKey } from "@hiero-ledger/sdk";
 import { useRouter } from "vue-router";
 
 import { PrivateKeySoftwareWallet } from "../../domain/wallet/software-private-key";
@@ -66,7 +66,7 @@ export default defineComponent({
     const key = ref<PrivateKey | null>(null);
 
     onMounted(async () => {
-      const { PrivateKey } = await import("@hashgraph/sdk");
+      const { PrivateKey } = await import("@hiero-ledger/sdk");
       key.value = PrivateKey.generate();
     });
 

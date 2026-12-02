@@ -46,7 +46,7 @@
       </InputError>
 
       <div
-        class="rounded p-8 mt-12 bg-opacity-50 bg-first-snow dark:text-white dark:bg-midnight-express min-h-[200px] transition-all duration-300 overflow-auto"
+        class="rounded-sm p-8 mt-12 bg-first-snow/50 dark:text-white dark:bg-midnight-express/50 min-h-[200px] transition-all duration-300 overflow-auto"
         :class="{
           'opacity-100': state.tokens.length > 1,
           'opacity-0 invisible -mt-44 h-0': state.tokens.length == 0
@@ -105,7 +105,7 @@
 <script lang="ts">
 import { defineComponent, reactive, computed } from "vue";
 import { useI18n } from "vue-i18n";
-import type { TokenId } from "@hashgraph/sdk";
+import type { TokenId } from "@hiero-ledger/sdk";
 
 import Headline from "../../components/interface/Headline.vue";
 import Hint from "../../components/interface/Hint.vue";
@@ -190,7 +190,7 @@ export default defineComponent({
             state.errorMessage = await store.errorMessage(error);
         }
         
-        for(let i in state.tokens) {
+        for(const i in state.tokens) {
           state.attemptedTokens.push(state.tokens[i].toString());
         }
         state.tokens = [] as TokenId[];

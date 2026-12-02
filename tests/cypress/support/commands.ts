@@ -11,7 +11,7 @@ import {
     TokenGrantKycTransaction,
     TokenRevokeKycTransaction,
     TokenId
-} from "@hashgraph/sdk";
+} from "@hiero-ledger/sdk";
 
 // eslint-disable-next-line @typescript-eslint/no-namespace
 declare namespace Cypress {
@@ -42,6 +42,9 @@ Cypress.Commands.add("login", (options: Operator) => {
 
 export type CreateAccountRequest = Operator & {
     publicKey?: string;
+    // hbar the new account starts with, it has to be enough to pay for what it
+    // does (creating a token costs about 20 hbar at 0.05 USD per hbar)
+    initialBalance?: number;
 }
 
 export interface CreateAccountResponse {
@@ -66,7 +69,7 @@ Cypress.Commands.add("createAccount", async (options: CreateAccountRequest): Pro
 
     if (publicKey) {
         const response = await new AccountCreateTransaction()
-            .setInitialBalance(new Hbar(10)) // 10 h
+            .setInitialBalance(new Hbar(options.initialBalance ?? 30))
             .setKey(publicKey)
             .execute(client);
 

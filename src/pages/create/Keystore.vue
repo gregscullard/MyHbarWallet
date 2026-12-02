@@ -82,7 +82,7 @@ export default defineComponent({
             () => password.value,
             async (newPassword) => {
                 keystore.value = null;
-                const { PrivateKey } = await import("@hashgraph/sdk");
+                const { PrivateKey } = await import("@hiero-ledger/sdk");
                 const key = PrivateKey.generate();
                 const keyStore = await key.toKeystore(newPassword);
                 keystore.value = keyStore;
@@ -94,7 +94,7 @@ export default defineComponent({
             errorMessage.value = "";
 
             if (keystore.value != null) {
-                const blob = new Blob([keystore.value.buffer]);
+                const blob = new Blob([new Uint8Array(keystore.value)]);
                 const url = URL.createObjectURL(blob);
                 keystoreLink.value = document.createElement("a");
                 keystoreLink.value.href = url;

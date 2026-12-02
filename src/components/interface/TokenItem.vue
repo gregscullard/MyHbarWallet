@@ -1,5 +1,5 @@
 <template>
-  <div class="flex p-4 pl-12 mb-3 w-full rounded bg-white hover:bg-first-snow shadow-md dark:shadow-none dark:hover:bg-black-out dark:bg-ruined-smores text-left">
+  <div class="flex p-4 pl-12 mb-3 w-full rounded-sm bg-white hover:bg-first-snow shadow-md dark:shadow-none dark:hover:bg-black-out dark:bg-ruined-smores text-left">
     <div class="w-5/6">
       {{ tokenId }}
     </div> 
@@ -25,7 +25,6 @@ export default defineComponent({
     emits: [ "remove" ],
     setup(props, context){
 
-        const tokenId = toRef(props, "tokenId");
         const index =  toRef(props, "index");
 
         const state = reactive({
@@ -40,8 +39,7 @@ export default defineComponent({
 
         return {
             state,
-            remove,
-            tokenId
+            remove
         }
     }
 });
