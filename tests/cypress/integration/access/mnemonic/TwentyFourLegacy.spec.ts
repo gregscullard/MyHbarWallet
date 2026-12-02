@@ -2,7 +2,7 @@ describe("Mnemonic Access", () => {
   const {
     MNEMONIC24L_PHRASE,
     MNEMONIC24L_ACCOUNT_ID,
-  } = Cypress.env();
+  } = Cypress.expose();
 
   beforeEach(() => cy.viewport("macbook-13"));
 
@@ -45,7 +45,8 @@ describe("Mnemonic Access", () => {
       .click()
       .wait(1000);
 
-    cy.get("[data-cy-account-id]").should(
+    // Legacy keys are the last the wallet tries, each attempt is a network call
+    cy.get("[data-cy-account-id]", { timeout: 30000 }).should(
       "contain",
       MNEMONIC24L_ACCOUNT_ID
     );

@@ -1,4 +1,4 @@
-import { PrivateKey, Mnemonic } from "@hashgraph/sdk";
+import { PrivateKey, Mnemonic } from "@hiero-ledger/sdk";
 
 describe("Mnemonic Create", () => {
     const PUBLIC_KEY_LENGTH = 64;
@@ -37,10 +37,10 @@ describe("Mnemonic Create", () => {
 
             // Construct private key from generated words
             .then(async () => {
+                // PrivateKey.fromMnemonic needs the SDK's registry, which is not
+                // loaded in the test bundle, the mnemonic does the same itself
                 privateKey = await (
-                    await PrivateKey.fromMnemonic(
-                        await Mnemonic.fromWords(MNEMONIC24_PHRASE)
-                    )
+                    await (await Mnemonic.fromWords(MNEMONIC24_PHRASE)).toPrivateKey()
                 ).derive(0);
             })
 
@@ -76,7 +76,7 @@ describe("Mnemonic Create", () => {
                 .should("have.length", PUBLIC_KEY_LENGTH)
 
                 // and matches expected public key
-                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+                 
                 .should("equal", (privateKey! as PrivateKey).publicKey.toString().slice(24))
             });
     });

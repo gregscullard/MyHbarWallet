@@ -1,5 +1,5 @@
 describe("Key Access", () => {
-  const { KEY_PRIVATE_KEY, KEY_ACCOUNT_ID } = Cypress.env();
+  const { KEY_PRIVATE_KEY, KEY_ACCOUNT_ID } = Cypress.expose();
 
   beforeEach(() => cy.viewport("macbook-13"));
 

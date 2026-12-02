@@ -1,4 +1,4 @@
-import type { AccountId, Client, PublicKey } from "@hashgraph/sdk";
+import type { AccountId, Client, PublicKey } from "@hiero-ledger/sdk";
 import { BigNumber } from "bignumber.js";
 
 export async function createAccount(client: Client, options: {
@@ -6,7 +6,7 @@ export async function createAccount(client: Client, options: {
     initialBalance: BigNumber;
 }): Promise<AccountId | null> {
 
-    const { AccountCreateTransaction, Hbar } = await import ("@hashgraph/sdk");
+    const { AccountCreateTransaction, Hbar } = await import ("@hiero-ledger/sdk");
     const tx = await new AccountCreateTransaction()
         .setInitialBalance(Hbar.fromTinybars(options.initialBalance))
         .setMaxTransactionFee(new Hbar(1))

@@ -1,4 +1,4 @@
-import type { PublicKey, PrivateKey } from "@hashgraph/sdk";
+import type { PublicKey, PrivateKey } from "@hiero-ledger/sdk";
 
 // index:
 // < 0 => alternative deriviations or forms (mnemonics have tons of these)

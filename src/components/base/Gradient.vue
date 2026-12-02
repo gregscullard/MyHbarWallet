@@ -1,7 +1,7 @@
 <template>
   <div class="relative">
     <div
-      class="absolute top-0 left-0 right-0 z-0 bg-gradient-to-b from-first-snow dark:from-midnight-express to-white dark:to-black h-600"
+      class="absolute top-0 left-0 right-0 z-0 bg-linear-to-b from-first-snow dark:from-midnight-express to-white dark:to-black h-600"
     />
 
     <div class="relative">

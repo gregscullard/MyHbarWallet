@@ -8,8 +8,8 @@
       hide
       :show-eye="showEye"
       :placeholder="placeholder"
-      class="bg-white dark:bg-midnight-express rounded"
-      @update:modelValue="updatePassword"
+      class="bg-white dark:bg-midnight-express rounded-sm"
+      @update:model-value="updatePassword"
     />
 
     <div
@@ -26,8 +26,8 @@
       :show-eye="showEye"
       hide
       :placeholder="$t('BasePasswordInput.input2.placeholder1')"
-      class="bg-white dark:bg-midnight-express rounded"
-      @update:modelValue="updateConfirmPassword"
+      class="bg-white dark:bg-midnight-express rounded-sm"
+      @update:model-value="updateConfirmPassword"
     />
 
     <PasswordStrength

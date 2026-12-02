@@ -1,7 +1,7 @@
 import { CreateAccountResponse, CreateTokenRequest, CreateTokenResponse } from "../../support/commands";
 
 describe("Tool: Associate Token", () => {
-    const { KEY_PRIVATE_KEY, KEY_ACCOUNT_ID } = Cypress.env();
+    const { KEY_PRIVATE_KEY, KEY_ACCOUNT_ID } = Cypress.expose();
     const operatorCreds = { operatorKey: KEY_PRIVATE_KEY, operatorAccountId: KEY_ACCOUNT_ID };
 
     beforeEach(() => {
@@ -22,7 +22,7 @@ describe("Tool: Associate Token", () => {
             .click();
     });
 
-    it("can associate a token", async () => {
+    it("can associate a token", () => {
         let accountId = "";
         let tokenId = "";
 
@@ -44,6 +44,10 @@ describe("Tool: Associate Token", () => {
                     .get("[data-cy-token-id] input")
                     .filter(":visible")
                     .type(tokenId)
+                    // Tokens are added to a list first, then associated
+                    .get("button")
+                    .contains("Add Token")
+                    .click()
                     .get("[data-cy-submit]")
                     .click()
                     .wait(200)
@@ -54,14 +58,21 @@ describe("Tool: Associate Token", () => {
         })
     });
 
-    it("can identify an already associated token", async () => {
+    it("can identify an already associated token", () => {
         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
         // @ts-ignore
         cy.createToken(operatorCreds).then((res: CreateTokenResponse) => {
+            // The wallet reads the account's tokens from the mirror node, which
+            // lags the network by a few seconds
+            cy.wait(6000);
+            // @ts-expect-error the store is exposed on the window by the app
+            cy.window().its("$store").invoke("requestAccountBalance");
+
             cy.get("[data-cy-token-id] input")
                     .filter(":visible")
                     .type(res.tokenId.toString())
-                    .get("[data-cy-submit]")
+                    .get("button")
+                    .contains("Add Token")
                     .click()
                     .get("[data-cy-input-error]")
                     .should("be.visible")

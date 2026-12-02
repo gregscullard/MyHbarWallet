@@ -10,13 +10,13 @@
     >
 
     <div
-      class="shadow-md rounded mb-2.5 text-carbon font-medium leading-5 h-11 px-5 pt-3 bg-white dark:bg-midnight-express dark:text-white"
+      class="shadow-md rounded-sm mb-2.5 text-carbon font-medium leading-5 h-11 px-5 pt-3 bg-white dark:bg-midnight-express dark:text-white"
     >
       {{ fileName }}
     </div>
 
     <button
-      class="mb-8 font-semibold leading-5 focus:outline-none text-mountain-meadow"
+      class="mb-8 font-semibold leading-5 focus:outline-hidden text-mountain-meadow"
       @click.prevent="selectFile"
     >
       {{ $t("BaseFileUploader.button") }}

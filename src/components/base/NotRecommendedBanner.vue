@@ -4,7 +4,7 @@
       'flex',
       'max-w-3xl min-h-32',
       'px-14 py-4',
-      'bg-egg-sour rounded',
+      'bg-egg-sour rounded-sm',
     ]"
   >
     <!-- Caution icon -->

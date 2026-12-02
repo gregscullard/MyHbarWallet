@@ -37,27 +37,29 @@
       :title="modalTitle"
       @close="closeModal"
     >
-      <div class="table-auto mt-8 p-4">
-        <tr>
-          <td class="w-full">
-            {{ $t("InterfaceTransactionDetails.operator") }}
-          </td>
+      <table class="table-auto mt-8 p-4">
+        <tbody>
+          <tr>
+            <td class="w-full">
+              {{ $t("InterfaceTransactionDetails.operator") }}
+            </td>
 
-          <td class>
-            {{ accountId?.toString() }}
-          </td>
-        </tr>
+            <td class>
+              {{ accountId?.toString() }}
+            </td>
+          </tr>
 
-        <tr>
-          <td class>
-            {{ $t("InterfaceTransactionDetails.estimate") }}
-          </td>
+          <tr>
+            <td class>
+              {{ $t("InterfaceTransactionDetails.estimate") }}
+            </td>
 
-          <td class>
-            {{ state.maxFee }}
-          </td>
-        </tr>
-      </div>
+            <td class>
+              {{ state.maxFee }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
 
       <div class="mt-4 w-full text-center">
         <Button
@@ -83,7 +85,7 @@
 
 <script lang = "ts">
 import { defineComponent, reactive, nextTick, computed, ref } from "vue";
-import type { FileId } from "@hashgraph/sdk";
+import type { FileId } from "@hiero-ledger/sdk";
 
 import Headline from "../../components/interface/Headline.vue";
 import Button from "../../components/base/Button.vue";
@@ -131,7 +133,7 @@ export default defineComponent({
           const contents = await store.client?.downloadFile({ fileId: state.downloadId });
 
           if (contents != null) {
-            const blob = new Blob([contents]);
+            const blob = new Blob([new Uint8Array(contents)]);
             const fileURL = URL.createObjectURL(blob);
 
             fileLink.value = document.createElement("a") as HTMLAnchorElement;

@@ -27,7 +27,7 @@
 
     <Nav />
 
-    <div class="flex-grow" />
+    <div class="grow" />
 
     <div class="p-2 md:p-5 md:pt-0">
       <NavItem

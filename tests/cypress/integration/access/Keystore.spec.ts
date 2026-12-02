@@ -1,6 +1,6 @@
 describe("Keystore Access", () => {
   const { KEYSTORE_ACCOUNT_ID, KEYSTORE_PASSWORD, } =
-        Cypress.env();
+        Cypress.expose();
 
   beforeEach(() => cy.viewport("macbook-13"));
 
@@ -27,10 +27,7 @@ describe("Keystore Access", () => {
       .filter(":visible")
       .click()
       .get("[data-cy-file-upload]")
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
-      .attachFile("Keystore")
-      .trigger("change", { force: true })
+      .selectFile("tests/cypress/fixtures/Keystore", { force: true })
       .get("input:visible")
       .type(KEYSTORE_PASSWORD)
       .get("[data-cy-keystore-submit]")

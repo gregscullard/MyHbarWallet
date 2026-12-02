@@ -1,7 +1,7 @@
 <template>
   <!-- Mobile menu button-->
   <button
-    class="p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+    class="p-2 rounded-md focus:outline-hidden focus:ring-2 focus:ring-inset focus:ring-white"
     aria-expanded="false"
   >
     <span class="sr-only">Open main menu</span>

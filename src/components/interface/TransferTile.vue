@@ -1,6 +1,6 @@
 <template>
   <div
-    class="flex justify-between p-5 pr-2 text-base font-medium bg-white rounded shadow-md  dark:bg-ruined-smores border-jupiter dark:border-midnight-express"
+    class="flex justify-between p-5 pr-2 text-base font-medium bg-white rounded-sm shadow-md  dark:bg-ruined-smores border-jupiter dark:border-midnight-express"
   >
     <div>
       <div>{{ transfer.to }}</div>
@@ -26,7 +26,7 @@
 <script lang="ts">
 import { defineComponent, PropType } from "vue";
 
-import { Transfer } from "../../pages/interface/Send.vue";
+import { Transfer } from "../../domain/Transfer";
 
 import ActionsButton from "./ActionsButton.vue";
 

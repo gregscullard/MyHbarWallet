@@ -2,12 +2,12 @@
   <div class="flex flex-wrap justify-between">
     <div
       v-if="showStakingBanner && !isStaking"
-      class="bg-deadBlueEyes flex rounded-lg px-5 mb-7 items-center flex-grow text-white"
+      class="bg-deadBlueEyes flex rounded-lg px-5 mb-7 items-center grow text-white"
     >
       <div class="py-5 font-medium">
         New! Take advantage of earning HBAR Rewards through Staking
       </div>
-      <div class="flex-grow" />
+      <div class="grow" />
       <router-link
         v-if="!isLedger"
         class="underline font-semibold"
@@ -42,7 +42,7 @@
 
     <div class="flex flex-wrap items-center w-full">
       <TotalBalance />
-      <div class="w-11 flex-grow flex-shrink-0" />
+      <div class="w-11 grow shrink-0" />
       <router-link
         data-cy-send
         :to="{ name: 'send' }"

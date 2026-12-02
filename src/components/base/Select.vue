@@ -1,11 +1,11 @@
 <template>
   <div
     :tabindex="tabindex"
-    class="relative flex leading-10 rounded select-none focus:outline-none focus:ring-none"
+    class="relative flex leading-10 rounded-sm select-none focus:outline-hidden focus:ring-none"
     @blur="state.open = false"
   >
     <div
-      class="flex items-center px-3 bg-white rounded cursor-pointer dark:bg-ruined-smores hover:bg-lynx-white dark:hover:bg-black-out"
+      class="flex items-center px-3 bg-white rounded-sm cursor-pointer dark:bg-ruined-smores hover:bg-lynx-white dark:hover:bg-black-out"
       :class="{
         visible: state.open,
         'py-4 w-max': !fullWidth,
@@ -43,18 +43,18 @@
         'left-0': fullWidth,
       }"
       :style="{ top: `${offset}px` }"
-      class="absolute right-0 sm:p-2 m-2 transition-all duration-300 bg-white border rounded shadow-2xl dark:bg-ruined-smores border-jupiter dark:border-midnight-express"
+      class="absolute right-0 sm:p-2 m-2 transition-all duration-300 bg-white border rounded-sm shadow-2xl dark:bg-ruined-smores border-jupiter dark:border-midnight-express"
     >
       <div
         v-for="(option, i) of options"
         :key="i"
         :class="{
-          '!bg-first-snow dark:!bg-midnight-express':
+          'bg-first-snow! dark:bg-midnight-express!':
             selected === option.name,
           'bg-white dark:bg-ruined-smores': selected !== option.name,
         }"
         :data-cy-option="option.name"
-        class="flex items-center p-2 px-4 transition-colors bg-white rounded cursor-pointer dark:bg-ruined-smores text-squant dark:text-white hover:bg-lynx-white dark:hover:bg-black-out"
+        class="flex items-center p-2 px-4 transition-colors bg-white rounded-sm cursor-pointer dark:bg-ruined-smores text-squant dark:text-white hover:bg-lynx-white dark:hover:bg-black-out"
         @click="handleClickOption(i, option.name)"
       >
         <Image
@@ -75,7 +75,7 @@
         <div class="flex items-center">
           <img
             v-if="option.name === selected"
-            class="flex-shrink-0 w-5 h-5"
+            class="shrink-0 w-5 h-5"
             src="../../assets/icon_check.svg"
           >
           <div
@@ -105,7 +105,7 @@
 
 <script lang="ts">
 import { useVModel } from "@vueuse/core";
-import { defineComponent, PropType, reactive } from "vue";
+import { defineComponent, PropType, reactive, ref } from "vue";
 
 import { useOperatingSystem, ANDROID, IOS } from "../../hooks/platform";
 
@@ -139,14 +139,18 @@ export default defineComponent({
   },
   emits: ["update:modelValue"],
   setup(props, context) {
-    const os = useOperatingSystem();
-    const isMobile = os == ANDROID || os == IOS;
+    // The operating system is looked up asynchronously, a native select is
+    // shown on Android and iOS once it is known
+    const isMobile = ref(false);
+    void useOperatingSystem().then((os) => {
+      isMobile.value = os === ANDROID || os === IOS;
+    });
 
     // eslint-disable-next-line @typescript-eslint/ban-ts-comment
     // @ts-ignore
     const selected = useVModel(props, "modelValue", context.emit);
 
-    let state = reactive({
+    const state = reactive({
       indexOfSelected: 0,
       open: false,
     });

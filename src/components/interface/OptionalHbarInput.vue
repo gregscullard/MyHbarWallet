@@ -23,7 +23,7 @@
 </template>
 
 <script lang="ts">
-import type { Hbar } from "@hashgraph/sdk";
+import type { Hbar } from "@hiero-ledger/sdk";
 import { defineComponent, PropType, ref, watch } from "vue";
 import { useVModel } from "@vueuse/core";
 

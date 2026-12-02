@@ -9,11 +9,11 @@
     ]"
   >
     <div
-      class="flex flex-col items-center justify-center min-h-screen h-full bg-cerebral-grey dark:bg-ruined-smores bg-opacity-70 p-8"
+      class="flex flex-col items-center justify-center min-h-screen h-full bg-cerebral-grey/70 dark:bg-ruined-smores/70 p-8"
       @click="$emit('close')"
     >
       <div
-        class="w-full max-w-lg px-6 py-5 font-medium transition-all duration-300 bg-white border border-white rounded shadow-xl  dark:bg-ruined-smores text-carbon dark:text-silver-polish dark:border-midnight-express"
+        class="w-full max-w-lg px-6 py-5 font-medium transition-all duration-300 bg-white border border-white rounded-sm shadow-xl  dark:bg-ruined-smores text-carbon dark:text-silver-polish dark:border-midnight-express"
         :class="[
           {
             'transform translate-y-0 opacity-100 ': isVisible,

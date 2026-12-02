@@ -20,7 +20,7 @@ export class CoingeckoHbarPriceServiceImpl implements HbarPriceService {
     );
 
     const text = await resp.text();
-    // eslint-disable-next-line import/no-named-as-default-member
+     
     const data: CoingeckoSimplePriceResponse = JSONBN.parse(text);
 
     return data["hedera-hashgraph"].usd;

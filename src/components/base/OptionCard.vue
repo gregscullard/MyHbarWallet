@@ -3,9 +3,9 @@
     :is="container"
     :class="[
       'cursor-pointer',
-      'bg-white rounded shadow-md max-w-3xl border border-transparent',
+      'bg-white rounded-sm shadow-md max-w-3xl border border-transparent',
       'flex items-center relative',
-      'hover:shadow-lg transition-shadow outline-none',
+      'hover:shadow-lg transition-shadow outline-hidden',
       'focus-visible:ring-bright-navy-blue focus-visible:ring-2',
       'dark:bg-dreamless-sleep dark:border-midnight-express dark:text-white',
     ]"

@@ -1,6 +1,6 @@
 <template>
   <button
-    class="px-4 py-1 mr-1 text-sm font-medium rounded  bg-first-snow dark:bg-midnight-express text-carbon dark:text-silver-polish"
+    class="px-4 py-1 mr-1 text-sm font-medium rounded-sm  bg-first-snow dark:bg-midnight-express text-carbon dark:text-silver-polish"
   >
     <div v-if="value == 'right'">
       <Image

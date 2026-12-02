@@ -1,4 +1,4 @@
-import { PrivateKey } from "@hashgraph/sdk";
+import { PrivateKey } from "@hiero-ledger/sdk";
 
 describe("Private Key Create", ()=>{
     const PUBLIC_KEY_LENGTH = 64;
@@ -54,7 +54,7 @@ describe("Private Key Create", ()=>{
                 .should("have.length", PUBLIC_KEY_LENGTH)
 
                 // and matches expected public key
-                // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+                 
                 .should("equal", (privateKey! as PrivateKey).publicKey.toString().slice(24))
             });
     });

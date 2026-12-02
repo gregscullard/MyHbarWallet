@@ -2,13 +2,10 @@ import { CreateAccountResponse, CreateTokenResponse } from "../../support/comman
 
 describe("Tool: Send Token", () => {
     // get key account information from the cypress env
-    const { KEY_PRIVATE_KEY, KEY_ACCOUNT_ID } = Cypress.env();
+    const { KEY_PRIVATE_KEY, KEY_ACCOUNT_ID } = Cypress.expose();
 
     //assign those credentials to an object
     const operatorCreds = { operatorKey: KEY_PRIVATE_KEY, operatorAccountId: KEY_ACCOUNT_ID };
-
-    //instantiate token ID
-    let tokenId = "";
 
     beforeEach(() => {
         cy.viewport("macbook-13");
@@ -19,34 +16,56 @@ describe("Tool: Send Token", () => {
         // @ts-ignore
         cy.login(operatorCreds);
 
-        // Navigate from Home to Tool: Associate Token
+        // Navigate from Home to the Send page
         cy.get("[data-cy-send]")
             .filter(":visible")
             .click()
             .get("[data-cy-transfer-form]")
-            .filter(":visible")
-            .click();
+            .filter(":visible");
     });
 
-    it("can send a token", async () => {
+    // Fills in the transfer form, sends and confirms it, the success message
+    // has to mention the receiving account
+    function send(accountId: string, assetId: string | null, amount: string) {
+        cy.get("[data-cy-transfer-to] input")
+            .click()
+            .type(accountId);
 
-        // Create a temporary account
+        if (assetId != null) {
+            cy.get("[data-cy-asset-selector]")
+                .click()
+                .get(`[data-cy-selector-asset="${assetId}"]`)
+                .click();
+        }
+
+        cy.get("[data-cy-asset-amount]")
+            .type(amount)
+            // The Send button opens the confirmation of the transfers
+            .get("[data-cy-send-button]")
+            .click()
+            .get("[data-cy-confirm-transfer]")
+            .filter(":visible")
+            .click()
+            .get("[data-cy-success-message]")
+            .should("be.visible")
+            .should("contain", accountId);
+    }
+
+    it("can send a token", () => {
+        // Create a temporary account to send to
         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
         // @ts-ignore
-        cy.createAccount(operatorCreds).then((resp: CreateAccountResponse) => {
-            //set accountId to the account Id of created account
+        cy.createAccount({ ...operatorCreds, initialBalance: 1 }).then((resp: CreateAccountResponse) => {
             const accountId = resp.accountId?.toString() ?? "";
 
-            // create a token
+            // create a token, the operator is its treasury
             // eslint-disable-next-line @typescript-eslint/ban-ts-comment
             // @ts-ignore
             cy.createToken(operatorCreds).then((resp: CreateTokenResponse) => {
-                // set tokenID to the value received from createToken
-                // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-                // @ts-ignore
-                tokenId = resp.tokenId.toString();
+                const tokenId = resp.tokenId.toString();
 
-                // run associate token command with operator credentials
+                // the receiving account has to be associated with the token,
+                // it has the same key as the operator
                 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
                 // @ts-ignore
                 cy.associateToken({
@@ -54,55 +73,26 @@ describe("Tool: Send Token", () => {
                     operatorAccountId: operatorCreds.operatorAccountId,
                     accountId: accountId,
                     tokenIds: [tokenId],
+                }).then(() => {
+                    // The wallet reads the account's tokens from the mirror
+                    // node, which lags the network by a few seconds
+                    cy.wait(6000);
+                    // @ts-expect-error the store is exposed on the window by the app
+                    cy.window().its("$store").invoke("requestAccountBalance");
+
+                    send(accountId, tokenId, "1");
+                    cy.get("[data-cy-success-message]").should("contain", tokenId);
                 });
-
-            }).then(() => {
-                // reload account information
-                cy.window().its("$store").invoke("requestAccountBalance")
-
-                // send token and verify that we receive a success event.
-                cy.get("[data-cy-transfer-to] input")
-                    .click()
-                    .type(accountId)
-                    .log(accountId)
-                    .get("[data-cy-asset-selector]")
-                    .click()
-                    .get(`[data-cy-selector-asset="${tokenId}"]`)
-                    .click()
-                    .get("[data-cy-asset-amount]")
-                    .type("1")
-                    .get("[data-cy-send-button]")
-                    .click()
-                    .wait(2000)
-                    .get("[data-cy-success-message]")
-                    .should("exist")
-                    .should("contain", "( ͡°( ͡° ͜ʖ( ͡° ͜ʖ ͡°)ʖ ͡°)͡°)")
-            })
-
+            });
         });
     });
 
-    it("can send hbar", async () => {
-        // create a temporary account to send to
+    it("can send hbar", () => {
+        // Create a temporary account to send to
         // eslint-disable-next-line @typescript-eslint/ban-ts-comment
         // @ts-ignore
-        cy.createAccount(operatorCreds).then((resp: CreateAccountResponse) => {
-            // set account id to createAccount command response
-            const accountId = resp.accountId?.toString() ?? "";
-
-            // attempt hbar send and verify success event
-            cy.get("[data-cy-transfer-to] input")
-                .click()
-                .type(accountId)
-                .log(accountId)
-                .get("[data-cy-asset-amount]")
-                .type("1")
-                .get("[data-cy-send-button]")
-                .click()
-                .wait(2000)
-                .get("[data-cy-success-message]")
-                .should("exist")
-                .should("contain", accountId)
+        cy.createAccount({ ...operatorCreds, initialBalance: 1 }).then((resp: CreateAccountResponse) => {
+            send(resp.accountId?.toString() ?? "", null, "1");
         });
     });
 });

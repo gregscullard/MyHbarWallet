@@ -25,7 +25,7 @@
         </div>
 
 
-        <div class="p-4 bg-first-snow border rounded shadow-md dark:bg-midnight-express border-jupiter dark:border-midnight-express min-w-[325px] min-h-[375px] md:min-h-[400px] overflow-hidden">
+        <div class="p-4 bg-first-snow border rounded-sm shadow-md dark:bg-midnight-express border-jupiter dark:border-midnight-express min-w-[325px] min-h-[375px] md:min-h-[400px] overflow-hidden">
           <TransferForm
             v-model:to="state.transfer.to"
             v-model:asset="state.transfer.asset"
@@ -85,7 +85,7 @@
         <p class="mb-2">
           {{ $t("InterfaceSend.options") }}
         </p>
-        <div class="p-8 pr-10 pl-10 z-10 relative bg-white border rounded shadow-md dark:bg-ruined-smores border-jupiter dark:border-midnight-express w-full">
+        <div class="p-8 pr-10 pl-10 z-10 relative bg-white border rounded-sm shadow-md dark:bg-ruined-smores border-jupiter dark:border-midnight-express w-full">
           <OptionalMemo
             v-model="state.memo"
           />
@@ -93,7 +93,7 @@
           <!-- TODO: lol, HBarInput does not work -->
           <OptionalHbarInput @update:model-value="updateMaxFee" />
 
-          <p class="mt-4 p-4 italic text-squant dark:text-silver-polish dark:bg-dreamless-sleep rounded shadow-md border border-transparent dark:border-midnight-express">
+          <p class="mt-4 p-4 italic text-squant dark:text-silver-polish dark:bg-dreamless-sleep rounded-sm shadow-md border border-transparent dark:border-midnight-express">
             {{ $t("InterfaceSend.max.transaction.fee") }}
           </p>
         </div>
@@ -102,7 +102,7 @@
 
     <div
       v-if="state.generalErrorText != null && state.generalErrorText !== ''"
-      class="px-4 py-3 mx-auto mt-10 -mb-8 rounded bg-unburdened-pink w-max"
+      class="px-4 py-3 mx-auto mt-10 -mb-8 rounded-sm bg-unburdened-pink w-max"
     >
       <div class="text-center text-harlocks-cape">
         {{ state.generalErrorText }}
@@ -114,6 +114,7 @@
       <Button
         color="green"
         class="w-full py-3 mt-6"
+        data-cy-send-button
         :disabled="disableSend"
         :busy="state.sendBusyText != null"
         @click="openConfirmTransferModal"
@@ -136,6 +137,7 @@
     />
 
     <Modal
+      data-cy-success-message
       :is-visible="state.showAcceptModal"
       title="Success"
       @close="closeAcceptModal"
@@ -149,7 +151,7 @@
       :is-visible="state.showAddTransferModal"
       :edit="state.editTransfer"
       @close="closeAddTransferModal"
-      @addTransfer="addTransfer"
+      @add-transfer="addTransfer"
     />
 
     <TransferConfirmationModal
@@ -170,7 +172,7 @@ import {
   ref
 } from "vue";
 import { BigNumber } from "bignumber.js";
-import { TokenId, TokenInfo , Hbar } from "@hashgraph/sdk";
+import { TokenId, TokenInfo , Hbar } from "@hiero-ledger/sdk";
 import { useRouter } from "vue-router";
 import { useI18n } from "vue-i18n";
 
@@ -183,7 +185,6 @@ import Modal from "../../components/interface/Modal.vue";
 import OptionalMemo from "../../components/interface/OptionalMemo.vue";
 import OptionalHbarInput from "../../components/interface/OptionalHbarInput.vue";
 import AddTransferModal from "../../components/interface/AddTransferModal.vue";
-import InputError from "../../components/base/InputError.vue";
 import TransferItem from "../../components/interface/TransferItem.vue";
 import TransferConfirmationModal from "../../components/interface/TransferConfirmationModal.vue";
 import { useStore } from "../../store";
@@ -201,17 +202,16 @@ export default defineComponent({
     AddTransferModal,
     TransferItem,
     TransferConfirmationModal,
-    InputError,
   },
   setup() {
     onMounted(async () => {
-      hashgraph.value = await import("@hashgraph/sdk");
+      hashgraph.value = await import("@hiero-ledger/sdk");
     });
 
     const router = useRouter();
     const store = useStore();
     const i18n = useI18n();
-    const hashgraph = ref<typeof import("@hashgraph/sdk") | null>(null);
+    const hashgraph = ref<typeof import("@hiero-ledger/sdk") | null>(null);
 
     const success = computed( ()=> {
       if(state.transfers.length === 1) {      
@@ -246,7 +246,7 @@ export default defineComponent({
 
     const disableSave = computed( ()=> state.editTransfer && sendValid.value === true);
 
-    let state = reactive({
+    const state = reactive({
       accountId: store.accountId,
       generalErrorText: null as string | null,
       sendBusyText: null as string | null,
@@ -335,7 +335,7 @@ export default defineComponent({
     }
 
     function validateTransfer(transfer: Transfer): boolean {
-      for(let i in state.transfers) {
+      for(const i in state.transfers) {
         if(state.transfers[i].to?.toString() === transfer.to?.toString() && state.transfers[i].asset.toString() === transfer.asset.toString()) {
           state.generalErrorText = i18n.t("InterfaceHomeSend.error.already.in.list");
           return false;

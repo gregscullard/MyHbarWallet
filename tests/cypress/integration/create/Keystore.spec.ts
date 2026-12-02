@@ -1,5 +1,6 @@
-import { PrivateKey } from "@hashgraph/sdk";
-import { generate } from "generate-password";
+import { PrivateKey } from "@hiero-ledger/sdk";
+
+import { generatePassword } from "../../support/password";
 
 let privateKey: PrivateKey | null = null;
 
@@ -7,7 +8,7 @@ describe("Keystore Create", () => {
     beforeEach(() => {
         cy.viewport("macbook-13");
         // Generate password
-        cy.wrap(generate({ numbers: true })).as("password");
+        cy.wrap(generatePassword()).as("password");
     });
 
     it("can create and download a keystore file", function () {
@@ -102,7 +103,7 @@ describe("Keystore Create", () => {
                         .invoke("text")
 
                         // and matches expected public key
-                        // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+                         
                         .should("equal", (privateKey! as PrivateKey).publicKey.toString().slice(24))
                 });
         })

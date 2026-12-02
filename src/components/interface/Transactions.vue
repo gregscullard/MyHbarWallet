@@ -1,5 +1,5 @@
 <template>
-  <div class="relative md:flex-grow overflow-y-auto">
+  <div class="relative md:grow overflow-y-auto">
     <div
       v-if="!hideHeader"
       class="flex justify-between pb-5"
@@ -13,7 +13,10 @@
 
     <Hint text="Further transaction history support coming soon!" />
 
-    <KabutoLink v-if="state.showKabuto" />
+    <Hint
+      v-if="state.error"
+      :text="$t('InterfaceHistory.error')"
+    />
     <div
       v-for="(transaction, i) in paginated"
       :key="i"
@@ -23,9 +26,21 @@
         :account="transaction.operatorAccountId.toString()"
         :time-ago="timeElapsed(transaction.consensusAt)"
         :fee="formatAmount(transaction.fee)"
-        :transaction="sumTransfers(transaction.transfers)"
-        :hash="transaction.hash"
+        :transaction="sumTransfers(transaction.transfers, transaction.fee)"
+        :transaction-id="transaction.id"
       />
+    </div>
+
+    <div
+      v-if="accountId != null"
+      class="mt-6 text-center"
+    >
+      <HashscanLink
+        :id="accountId.toString()"
+        kind="account"
+      >
+        {{ $t("InterfaceHistory.hashscan") }}
+      </HashscanLink>
     </div>
 
     <!-- TODO: Replace with HeroIcons, when available -->
@@ -129,29 +144,19 @@
 <script lang="ts">
 import { computed, defineComponent, onMounted, reactive } from "vue";
 import { BigNumber } from "bignumber.js";
-import { AccountId, Timestamp } from "@hashgraph/sdk";
 
-import { Transfer } from "../../pages/interface/Send.vue";
 import { useStore } from "../../store";
-import { CryptoTransfer } from "../../domain/CryptoTransfer";
+import { CryptoTransfer, Transfer } from "../../domain/CryptoTransfer";
 
 import Hint from "./Hint.vue";
-import KabutoLink from "./KabutoLink.vue";
+import HashscanLink from "./HashscanLink.vue";
 import Transaction from "./Transaction.vue";
-
-//TODO: Replace with Transfer in domain from Send PR after merge, Transfer will be in domain
-interface Transfer {
-  to?: AccountId;
-  asset: string; // "HBAR" or token ID (string)
-  amount?: BigNumber;
-  usd?: string;
-}
 
 export default defineComponent({
   name: "Transactions",
   components: {
     Hint,
-    KabutoLink,
+    HashscanLink,
     Transaction
   },
   props: {
@@ -170,7 +175,7 @@ export default defineComponent({
       if (props.filter === "all") return state.latestTransactions;
       const transactions = [] as CryptoTransfer[];
 
-      for(let i in state.latestTransactions) {
+      for(const i in state.latestTransactions) {
         if(props.filter === "sent" && state.latestTransactions[i].type.includes("TRANSFER") && isSender(state.latestTransactions[i])) transactions.push(state.latestTransactions[i]);
         else if (props.filter === "received" && state.latestTransactions[i].type.includes("TRANSFER") && !isSender(state.latestTransactions[i])) transactions.push(state.latestTransactions[i]);
         else if(props.filter === "tokens" && state.latestTransactions[i].type.includes("TOKEN")) transactions.push(state.latestTransactions[i]);
@@ -193,7 +198,7 @@ export default defineComponent({
       next: 0,
       first: 0,
       last: 0,
-      showKabuto: false
+      error: false
     });
 
     onMounted(async () => {
@@ -207,7 +212,7 @@ export default defineComponent({
           state.last = Math.ceil(len / state.pageSize);
         }
       } catch {
-        state.showKabuto = true;
+        state.error = true;
       }
     });
 
@@ -254,7 +259,7 @@ export default defineComponent({
     }
 
     //Time elapsed since consensus
-    function timeElapsed(time: Timestamp): string {
+    function timeElapsed(time: string): string {
       const current: Date = new Date();
       const consensus: Date = new Date(time.toString());
       const elapsed = Math.abs(current.getTime() - consensus.getTime());
@@ -273,13 +278,15 @@ export default defineComponent({
       return '';
     }
 
-    function sumTransfers(transfers: Transfer[]): string {
+    // The amount moved: what the accounts receive, without the fee that is
+    // paid to the nodes and the network
+    function sumTransfers(transfers: Transfer[], fee: number): string {
       let sum = new BigNumber(0);
       for (const transfer of transfers) {
         const amount = new BigNumber(transfer.amount ?? 0);
         if(amount.isGreaterThan(0)) sum = sum.plus(amount);
       }
-      return formatAmount(sum.toNumber());
+      return formatAmount(BigNumber.maximum(sum.minus(fee), 0).toNumber());
     }
 
     //Format value to print in Hbar
@@ -288,16 +295,12 @@ export default defineComponent({
     }
 
     function formatType(type: string): string {
-      let words = type.split("_");
+      const words = type.split("_");
       let formatted = "";
-      for (let i in words) {
+      for (const i in words) {
         formatted += words[i].charAt(0).toUpperCase() + words[i].slice(1).toLowerCase() + " ";
       }
       return formatted.trim();
-    }
-
-    function goToKabuto(): void{
-      window.location.href = "https://explorer.kabuto.sh/mainnet";
     }
 
     return {
@@ -311,7 +314,7 @@ export default defineComponent({
       next,
       first,
       last,
-      goToKabuto
+      accountId
     };
   },
 });

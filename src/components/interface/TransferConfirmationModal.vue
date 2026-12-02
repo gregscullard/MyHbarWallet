@@ -6,15 +6,17 @@
   >
     <table class="m-2 table-fixed border-b dark:border-midnight-express text-center w-full">
       <thead class="border-b dark:border-midnight-express">
-        <th class="font-bold w-1/5 h-14">
-          {{ $t("InterfaceHomeSend.transfer.confirm.account") }}
-        </th>
-        <th class="font-bold w-2/5 h-12">
-          {{ $t("InterfaceHomeSend.transfer.confirm.token") }}
-        </th>
-        <th class="font-bold w-2/5 h-12">
-          {{ $t("InterfaceHomeSend.transfer.confirm.amount") }}
-        </th>
+        <tr>
+          <th class="font-bold w-1/5 h-14">
+            {{ $t("InterfaceHomeSend.transfer.confirm.account") }}
+          </th>
+          <th class="font-bold w-2/5 h-12">
+            {{ $t("InterfaceHomeSend.transfer.confirm.token") }}
+          </th>
+          <th class="font-bold w-2/5 h-12">
+            {{ $t("InterfaceHomeSend.transfer.confirm.amount") }}
+          </th>
+        </tr>
       </thead>
       <tbody>
         <tr
@@ -38,6 +40,7 @@
       <Button
         color="green"
         class="p-3 mb-3 w-3/4 m-auto"
+        data-cy-confirm-transfer
         @click="$emit('confirm')"
       >
         {{ transfers.length === 0? $t("BaseButton.send"): $t("InterfaceHomeSend.transfer.confirm.send.all") }}

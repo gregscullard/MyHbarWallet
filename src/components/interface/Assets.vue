@@ -1,5 +1,5 @@
 <template>
-  <div class="md:flex-grow">
+  <div class="md:grow">
     <div
       v-if="!hideHeader"
       class="flex justify-between mb-5"

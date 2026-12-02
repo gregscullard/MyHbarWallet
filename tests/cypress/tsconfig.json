@@ -3,7 +3,7 @@
     "compilerOptions": {
         "baseUrl": ".",
         "target": "es5",
-        "types": ["cypress", "cypress-file-upload", "node"],
+        "types": ["cypress", "node"],
         "lib": ["esnext", "dom", "dom.iterable", "scripthost"]
     },
     "include": ["components", "integration"],

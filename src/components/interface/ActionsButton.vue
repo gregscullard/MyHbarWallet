@@ -2,7 +2,7 @@
   <div>
     <div
       :class="[
-        'flex items-center justify-center rounded cursor-pointer select-none',
+        'flex items-center justify-center rounded-sm cursor-pointer select-none',
         'right-3 top-5 w-10 h-10 bg-first-snow',
         'dark:bg-midnight-express',
       ]"
@@ -16,7 +16,7 @@
     </div>
     <div
       :class="[
-        'absolute transition-all duration-300 mt-1 p-2 w-40 rounded shadow border select-none',
+        'absolute transition-all duration-300 mt-1 p-2 w-40 rounded-sm shadow-sm border select-none',
         'bg-white text-squant border-jupiter',
         'dark:bg-ruined-smores dark:text-silver-polish dark:border-ruined-smores',
         {
@@ -28,7 +28,7 @@
       <div
         v-for="action in actions"
         :key="action.label"
-        class="flex p-4 rounded cursor-pointer  hover:bg-first-snow dark:hover:bg-midnight-express"
+        class="flex p-4 rounded-sm cursor-pointer  hover:bg-first-snow dark:hover:bg-midnight-express"
         @click="handleAction(action.action)"
       >
         <div class="w-10">
@@ -61,9 +61,9 @@ export default defineComponent({
   },
   emits: ["edit", "remove"],
   setup(_props, context) {
-    let showActions = ref(false);
+    const showActions = ref(false);
 
-    let actions: Array<Action> = [
+    const actions: Array<Action> = [
       { label: "Edit", action: "edit", image: editImage },
       { label: "Remove", action: "remove", image: removeImage },
     ];

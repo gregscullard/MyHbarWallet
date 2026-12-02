@@ -1,29 +1,29 @@
-//See https://docs.kabuto.sh/reference#transaction
+// A transaction, as returned by the mirror node
+// https://mainnet-public.mirrornode.hedera.com/api/v1/docs/#/transactions
 
-import type { AccountId, Timestamp } from "@hashgraph/sdk";
-
+// The hbar change of an account in a transaction, in tinybars
 export interface Transfer {
-    accountId: AccountId;
+    accountId: string;
     amount: number;
-    balance: number;
 }
 
 export interface CryptoTransfer {
-    id: string,
-    validStartAt: Timestamp,
-    hash: string,
-    operatorAccountId: AccountId,
-    nodeAccountId: AccountId,
-    type: string,
-    typeCode: number,
-    consensusAt: Timestamp,
-    value: number,
-    fee: number,
-    maxFee: number,
-    memo: string,
-    status: string,
-    statusCode: number,
-    entity: AccountId,
-    transfers: Transfer[],
-    validDuration: number,
+    // transaction ID, 0.0.1234-1700000000-123456789
+    id: string;
+    // base64
+    hash: string;
+    operatorAccountId: string;
+    nodeAccountId: string;
+    // for example CRYPTO_TRANSFER
+    type: string;
+    // seconds.nanoseconds, as used by the mirror node and HashScan
+    consensusTimestamp: string;
+    // ISO 8601
+    consensusAt: string;
+    // tinybars
+    fee: number;
+    memo: string;
+    status: string;
+    transfers: Transfer[];
+    message?: string;
 }

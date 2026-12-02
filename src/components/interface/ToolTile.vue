@@ -2,7 +2,7 @@
   <router-link
     :to="to"
     :class="[
-      'p-7 border border-cerebral-grey shadow-lg rounded m-1 flex flex-col justify-around- items-center text-center overflow-ellipsis ...',
+      'p-7 border border-cerebral-grey shadow-lg rounded-sm m-1 flex flex-col justify-around- items-center text-center text-ellipsis ...',
       'dark:bg-dreamless-sleep dark:border-midnight-express dark:text-white',
       'h-64 w-72',
     ]"

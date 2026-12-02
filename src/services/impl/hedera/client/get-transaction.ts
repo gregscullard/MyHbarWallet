@@ -1,17 +1,25 @@
-import axios from "axios";
-
 import { useStore } from "../../../../store";
 import { CryptoTransfer } from "../../../../domain/CryptoTransfer";
+import { mirrorNodeUrl } from "../../../../utils/mirror-node";
 
-export async function getTransfer(options: { hash: string } ): Promise<CryptoTransfer> {
+import { MirrorTransaction, toCryptoTransfer } from "./mirror-transaction";
+
+// A transaction from the mirror node, by its transaction ID (0.0.1234-1700000000-123456789)
+export async function getTransfer(options: { id: string }): Promise<CryptoTransfer> {
     const store = useStore();
-    const network = store.network === "mainnet" ? "" : ".testnet";
 
-    const resp = await axios.get(`https://v2.api${network}.kabuto.sh/transaction?filter[entityId]=${store.accountId}`)
-        .then(({ data }) => data)
-        .catch((error: Error) => {
-            throw error;
-        });
+    const resp = await fetch(
+        `${mirrorNodeUrl(store.network)}/transactions/${encodeURIComponent(options.id)}`
+    );
 
-    return resp.data.filter((transfer: CryptoTransfer)=> transfer.hash === options.hash)[0];
+    if (!resp.ok) {
+        throw new Error(`Failed to get the transaction: ${resp.status}`);
+    }
+
+    const data = (await resp.json()) as { transactions?: MirrorTransaction[] };
+    const transaction = data.transactions?.[0];
+
+    if (transaction == null) throw new Error("Transaction not found");
+
+    return toCryptoTransfer(transaction);
 }

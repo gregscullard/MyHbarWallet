@@ -1,14 +1,14 @@
 <template>
   <router-link
-    :to=" { name: 'transaction', params: { transactionHash: hash } }"
+    :to=" { name: 'transaction', params: { transactionId } }"
     class="flex items-center justify-between h-20 mb-1 border-b border-jupiter dark:border-midnight-express"
   >
     <Identicon class="w-10 h-10 mr-2" />
 
-    <div class="flex flex-col flex-grow">
-      <div class="flex justify-between flex-grow">
+    <div class="flex flex-col grow">
+      <div class="flex justify-between grow">
         <div
-          class="flex-shrink-0 mb-1 font-medium leading-5 text-andrea-blue"
+          class="shrink-0 mb-1 font-medium leading-5 text-andrea-blue"
         >
           {{ title }}
         </div>
@@ -52,7 +52,7 @@ export default defineComponent({
     timeAgo: { type: String, required: true },
     transaction: { type: String, required: true },
     fee: { type: String, required: true },
-    hash: { type: String, required: true }
+    transactionId: { type: String, required: true }
   },
   setup(props) {
     const md = useScreen("md");

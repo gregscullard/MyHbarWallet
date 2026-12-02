@@ -2,7 +2,7 @@
   <RadioOption :name="name">
     <div
       :class="[
-        'rounded mt-1 w-full text-md font-medium px-5 py-3 shadow-md flex justify-between',
+        'rounded-sm mt-1 w-full text-md font-medium px-5 py-3 shadow-md flex justify-between',
         'bg-white dark:bg-dreamless-sleep',
         'border border-transparent dark:border-midnight-express',
         'text-squant dark:text-white',

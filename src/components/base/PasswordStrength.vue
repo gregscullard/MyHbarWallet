@@ -88,7 +88,7 @@ export default defineComponent({
         }
 
         function uniqueChars(phrase: string): number{
-            let chars:string[] = [];
+            const chars:string[] = [];
 
             for(let i = 0; i < phrase.length; i++){
                 if(!chars.includes(phrase.charAt(i))) chars.push(phrase.charAt(i));

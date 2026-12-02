@@ -7,7 +7,7 @@
     <TransferDetail
       :color="ColorOption.GRAY"
       :title="$t('InterfaceTransactionDetails.transactionHash')"
-      :description="transactionHash"
+      :description="state.transaction?.hash ?? notAvailable"
     />
 
     <TransferDetail
@@ -19,19 +19,19 @@
     <TransferDetail
       :color="ColorOption.BLUE"
       :title="$t('InterfaceTransactionDetails.operator')"
-      :description="state.transaction?.operatorAccountId.toString() ?? notAvailable"
+      :description="state.transaction?.operatorAccountId ?? notAvailable"
     />
 
     <TransferDetail
       :color="ColorOption.BLUE"
       :title="$t('InterfaceTransactionDetails.node')"
-      :description="state.transaction?.nodeAccountId.toString() ?? notAvailable"
+      :description="state.transaction?.nodeAccountId ?? notAvailable"
     />
 
     <TransferDetail
       :color="ColorOption.GRAY"
       :title="$t('InterfaceTransactionDetails.consensus')"
-      :description="new Date(state.transaction?.consensusAt.toString()).toString() ?? notAvailable"
+      :description="state.transaction?.consensusAt ? new Date(state.transaction.consensusAt).toString() : notAvailable"
     />
 
     <TransferDetail
@@ -69,7 +69,7 @@
     <TransferDetail
       :color="ColorOption.GRAY"
       :title="$t('InterfaceTransactionDetails.totalAmount')"
-      :description="sumTransfers(state.transaction?.transfers) ?? notAvailable"
+      :description="sumTransfers(state.transaction?.transfers, state.transaction?.fee) ?? notAvailable"
     />
 
     <TransferDetail
@@ -81,6 +81,18 @@
     <div class="my-4">
       <TransactionDetail :transfers="state.transaction?.transfers ?? []" />
     </div>
+
+    <div
+      v-if="state.transaction != null"
+      class="my-4 text-center"
+    >
+      <HashscanLink
+        :id="state.transaction.consensusTimestamp"
+        kind="transaction"
+      >
+        {{ $t("InterfaceTransactionDetails.hashscan") }}
+      </HashscanLink>
+    </div>
   </div>
 </template>
 
@@ -90,14 +102,14 @@ import { useI18n } from "vue-i18n";
 import BigNumber from "bignumber.js";
 
 import { useStore } from "../../store";
-import { CryptoTransfer } from "../../domain/CryptoTransfer";
-import { Transfer } from "../../domain/Transfer";
+import { CryptoTransfer, Transfer } from "../../domain/CryptoTransfer";
 import checkmark from "../../assets/icon_check_green.svg";
 import Headline from "../../components/interface/Headline.vue";
 import TransferDetail, {
   ColorOption,
 } from "../../components/history/TransferDetail.vue";
 import TransactionDetail from "../../components/history/TransactionDetail.vue";
+import HashscanLink from "../../components/interface/HashscanLink.vue";
 
 export default defineComponent({
   name: "TransferDetails",
@@ -105,47 +117,54 @@ export default defineComponent({
     Headline,
     TransferDetail,
     TransactionDetail,
+    HashscanLink,
   },
   props: {
-    transactionHash: { type: String, required: true }
+    transactionId: { type: String, required: true }
   },
   setup(props) {
     const store = useStore();
     const i18n = useI18n();
 
     const state = reactive({
-      transaction: undefined as unknown as CryptoTransfer
+      transaction: undefined as CryptoTransfer | undefined
     });
 
     const notAvailable = i18n.t("InterfaceTransactionDetails.not.available");
   
     nextTick(async()=> {
-      state.transaction = await store.client?.getTransfer({hash: props.transactionHash}) as CryptoTransfer;
+      try {
+        state.transaction = await store.client?.getTransfer({ id: props.transactionId }) as CryptoTransfer;
+      } catch {
+        // the details stay "not available"
+      }
     });
 
-    function formatType(type: string): string | undefined {
+    function formatType(type: string | undefined): string | undefined {
       if(!type) return undefined;
-      let words = type.split("_");
+      const words = type.split("_");
       let formatted = "";
-      for(let i in words){
+      for(const i in words){
         formatted += words[i].charAt(0).toUpperCase() + words[i].slice(1).toLowerCase() + " ";
       }
       return formatted.trim();
     }
 
-    function formatAmount(value: number): string | undefined {
+    function formatAmount(value: number | undefined): string | undefined {
       if(!value) return undefined;
       return `${parseFloat((value/Math.pow(10, 8)).toFixed(8))}ℏ`;
     }
 
-    function sumTransfers(transfers: Transfer[]): string | undefined {
+    // The amount moved: what the accounts receive, without the fee that is
+    // paid to the nodes and the network
+    function sumTransfers(transfers: Transfer[] | undefined, fee: number | undefined): string | undefined {
       if(!transfers) return undefined;
       let sum = new BigNumber(0);
-      for(let transfer of transfers){
+      for(const transfer of transfers){
         const amount = new BigNumber(transfer?.amount ?? 0);
         if(amount?.isGreaterThan(0)) sum = sum.plus(amount);
       }
-      return formatAmount(sum.toNumber());
+      return formatAmount(BigNumber.maximum(sum.minus(fee ?? 0), 0).toNumber());
     }
 
     return {

@@ -1,6 +1,6 @@
 <template>
   <div
-    class="shadow-md rounded py-4 px-6 text-carbon bg-white dark:bg-ruined-smores"
+    class="shadow-md rounded-sm py-4 px-6 text-carbon bg-white dark:bg-ruined-smores"
   >
     <label
       class="block mb-2 dark:text-silver-polish"
@@ -16,7 +16,7 @@
         data-cy-transfer-to
         :valid="state.toValid"
         :placeholder="$t('InterfaceHomeSendModal.input1.placeholder')"
-        @update:modelValue="handleToInput"
+        @update:model-value="handleToInput"
       />
     </div>
 
@@ -48,7 +48,7 @@
 <script lang="ts">
 import { defineComponent, PropType, reactive } from "vue";
 import { useVModel } from "@vueuse/core";
-import type { AccountId } from "@hashgraph/sdk";
+import type { AccountId } from "@hiero-ledger/sdk";
 
 import TextInput from "../base/TextInput.vue";
 import AssetInput from "../base/AssetInput.vue";
@@ -78,7 +78,7 @@ export default defineComponent({
 
     async function handleToInput(newTo: string): Promise<void> {
       try {
-        const { AccountId } = await import("@hashgraph/sdk");
+        const { AccountId } = await import("@hiero-ledger/sdk");
         const account = AccountId.fromString(newTo);
         state.toValid = true;
         emit("update:to", account);

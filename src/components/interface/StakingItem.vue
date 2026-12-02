@@ -1,6 +1,6 @@
 <template>
   <div
-    class="grid grid-cols-[auto,1fr] gap-y-[10px] md:grid-cols-[60px,3fr,4fr,100px] gap-x-5 py-5 md:py-2 md:items-center border-b dark:border-midnight-express border-cerebral-grey dark:text-white"
+    class="grid grid-cols-[auto_1fr] gap-y-[10px] md:grid-cols-[60px_3fr_4fr_100px] gap-x-5 py-5 md:py-2 md:items-center border-b dark:border-midnight-express border-cerebral-grey dark:text-white"
   >
     <div
       v-if="!md"

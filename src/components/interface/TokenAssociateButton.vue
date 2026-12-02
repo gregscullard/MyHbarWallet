@@ -2,7 +2,7 @@
   <Button
     :color="associated ? 'green' : 'white'"
     :class="[
-      'flex-grow lg:flex-grow-0 py-2',
+      'grow lg:grow-0 py-2',
       {
         'px-3 bg-first-snow border dark:bg-midnight-express border-first-snow dark:border-midnight-express':
           associated,

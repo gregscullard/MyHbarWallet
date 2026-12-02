@@ -3,7 +3,7 @@
     class="z-10 hidden px-5 py-4 bg-white shadow-lg dark:bg-black lg:block"
   >
     <div
-      class="container flex items-center justify-start flex-1 px-5 mx-auto  xl:max-w-screen-xl"
+      class="container flex items-center justify-start flex-1 px-5 mx-auto  xl:max-w-(--breakpoint-xl)"
     >
       <HeaderLogo
         :light="mhwLogoLight"
@@ -11,7 +11,7 @@
         alt="MyHbarWallet Logo"
       />
 
-      <div class="flex-grow hidden lg:block">
+      <div class="grow hidden lg:block">
         <div class="flex">
           <div class="flex">
             <div
@@ -30,7 +30,7 @@
   </nav>
 
   <MobileHeader
-    class="sticky top-0 z-10 bg-white shadow  dark:bg-ruined-smores lg:hidden min-w-[400px]"
+    class="sticky top-0 z-10 bg-white shadow-sm  dark:bg-ruined-smores lg:hidden min-w-[400px]"
   >
     <div
       :class="[
@@ -81,8 +81,8 @@
                         text-mountain-meadow
                         font-semibold
                         rounded-full
-                        hover:text-opacity-60
-                        outline-none
+                        hover:text-mountain-meadow/60
+                        outline-hidden
                         focus-visible:ring-2 focus-visible:ring-mountain-meadow
                         px-4
                         py-3.5
@@ -95,7 +95,7 @@
         <router-link
           v-t="'MarketingHeader.createWallet'"
           to="/create"
-          class="inline-block px-5 py-3 font-semibold text-white transition-colors outline-none  bg-mountain-meadow rounded-3xl hover:bg-opacity-90 focus-visible:ring-2 focus-visible:ring-mountain-meadow focus-visible:ring-offset-2"
+          class="inline-block px-5 py-3 font-semibold text-white transition-colors outline-hidden  bg-mountain-meadow rounded-3xl hover:bg-mountain-meadow/90 focus-visible:ring-2 focus-visible:ring-mountain-meadow focus-visible:ring-offset-2"
         />
       </div>
     </div>
