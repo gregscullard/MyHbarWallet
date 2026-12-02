@@ -7,7 +7,7 @@ import {
     AccountBalance,
     MirrorAccountInfo,
     NetworkNodeStakingInfo,
-    SimpleHederaClient,
+    SimpleHederaClient, TokenBalance,
 } from "./services/hedera";
 import { useContainer } from "./hooks/container";
 import i18n from "./i18n";
@@ -125,21 +125,23 @@ export const useStore = defineStore({
         },
 
         async networkPing(): Promise<boolean> {
-            const { AccountBalanceQuery, AccountId } = await import(
-                "@hashgraph/sdk"
-            );
-            const accountId = AccountId.fromString("0.0.2");
-
-            try {
-                new AccountBalanceQuery()
-                    .setNodeAccountIds([accountId])
-                    .setAccountId(accountId);
-                this.networkStatus = true;
-            } catch (error) {
-                this.networkStatus = false;
-            }
-
-            return this.networkStatus;
+            // Removed deprecated check method, returning true by default
+            return true;
+            // const { AccountBalanceQuery, AccountId } = await import(
+            //     "@hashgraph/sdk"
+            // );
+            // const accountId = AccountId.fromString("0.0.2");
+            //
+            // try {
+            //     new AccountBalanceQuery()
+            //         .setNodeAccountIds([accountId])
+            //         .setAccountId(accountId);
+            //     this.networkStatus = true;
+            // } catch (error) {
+            //     this.networkStatus = false;
+            // }
+            //
+            // return this.networkStatus;
         },
 
         setNetwork(name: "mainnet" | "testnet" | "previewnet") {
@@ -170,8 +172,42 @@ export const useStore = defineStore({
 
         async requestAccountBalance() {
             if (this.client == null) return;
+            if (this.network == null) return;
 
-            this.balance = await this.client.getAccountBalance();
+            // Replaced deprecated this.client.getAccountBalance() with mirror node query using this.network
+            // this.balance = await this.client.getAccountBalance();
+            let networkUrl = this.network.toString();
+            if (networkUrl == "mainnet") {
+                networkUrl = "mainnet-public";
+            }
+            const resp = await fetch(
+                `https://${networkUrl}.mirrornode.hedera.com/api/v1/balances?account.id=${this.client.getAccountId().toString()}`
+            );
+            this.balance = {
+                hbars: new BigNumber(0), //BigNumber
+                tokens: new Map()
+            }
+            if (resp.ok) {
+                const data = await resp.json();
+                this.balance.hbars = new BigNumber(data.balances[0].balance);
+                if (data.balances) {
+                    const tokens = data.balances[0].tokens;
+                    for (const token of tokens) {
+                        const resp = await fetch(
+                            `https://${networkUrl}.mirrornode.hedera.com/api/v1/tokens/${token.token_id}`
+                        );
+                        if (resp.ok) {
+                            const tokenDetails = await resp.json();
+                            const newToken: TokenBalance = {
+                                balance: new BigNumber(token.balance),
+                                decimals: tokenDetails.decimals
+                            }
+                            this.balance.tokens.set(token.token_id, newToken);
+                        }
+                    }
+                }
+            }
+            return this.balance;
         },
 
         setExtraInfo(info: Record<string, string | number>): void {
