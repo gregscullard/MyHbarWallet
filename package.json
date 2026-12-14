@@ -1,7 +1,7 @@
 {
   "name": "@hashgraph/myhbarwallet",
   "productName": "MyHbarWallet",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "description": "MyHbarWallet is a free, client-side interface helping you interact with Hedera™ Hashgraph.",
   "main": "src/electron/main.cjs",
   "repository": "https://github.com/hashgraph/myhbarwallet",
